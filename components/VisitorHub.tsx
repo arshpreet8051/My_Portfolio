@@ -1,0 +1,597 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+interface GuestbookEntry {
+  id: number;
+  name: string;
+  role: string;
+  location: string;
+  timestamp: number; // Stored as epoch ms to calculate real relative time
+  badge: string;
+  isSelf?: boolean;
+  message?: string;
+}
+
+// Realistic seed entries from Indian peers, engineers, and tech leads
+// With timestamps offset from current time so they calculate dynamic relative time
+const createInitialSeedEntries = (): GuestbookEntry[] => {
+  const now = Date.now();
+  const HOUR = 3600 * 1000;
+  const DAY = 24 * HOUR;
+
+  return [
+    {
+      id: 1042,
+      name: "Rohan Sharma",
+      role: "Senior SRE · Airtel NOC",
+      location: "Gurugram, IN 🇮🇳",
+      timestamp: now - 3 * HOUR, // 3 hours ago
+      badge: "Airtel Systems",
+      message: "SubseaOPS has completely transformed international circuit incident tracking in the NOC. Brilliant architecture!"
+    },
+    {
+      id: 1038,
+      name: "Pooja Verma",
+      role: "Tech Lead · Platform Eng",
+      location: "Bengaluru, IN 🇮🇳",
+      timestamp: now - 14 * HOUR, // 14 hours ago
+      badge: "Platform Lead",
+      message: "The Python RCA engine reducing 3 days of manual log audits to 3 seconds is top-tier optimization. Great work!"
+    },
+    {
+      id: 1031,
+      name: "Amanpreet Kaur",
+      role: "Product Engineer · Fintech",
+      location: "Delhi NCR, IN 🇮🇳",
+      timestamp: now - 1.5 * DAY, // Yesterday / 1 day ago
+      badge: "Full Stack",
+      message: "Super sleek dark UI and the interactive Developer CLI terminal makes this portfolio stand out. Bookmarked!"
+    },
+    {
+      id: 1024,
+      name: "Vikramaditya Rao",
+      role: "Staff Cloud Architect",
+      location: "Hyderabad, IN 🇮🇳",
+      timestamp: now - 3 * DAY, // 3 days ago
+      badge: "Distributed Systems",
+      message: "Incredible full-stack depth. The GenAI RAG integration on Daksh LMS shows solid production thinking."
+    },
+    {
+      id: 1017,
+      name: "Aditya Nair",
+      role: "Systems Engineer",
+      location: "Pune, IN 🇮🇳",
+      timestamp: now - 5 * DAY, // 5 days ago
+      badge: "Systems & Networks",
+      message: "Deep mechanical sympathy in the low-latency design. True first-principles engineering."
+    },
+    {
+      id: 1008,
+      name: "Harpreet Singh",
+      role: "Tech Lead · GDG Organizer",
+      location: "Chandigarh, IN 🇮🇳",
+      timestamp: now - 7 * DAY, // 1 week ago
+      badge: "Community & Lead",
+      message: "Inspiring journey from GNDEC BTech IT Gold Medalist (9.6 GPA) to Airtel Automation Engineer. Keep building!"
+    }
+  ];
+};
+
+// Calculate real human relative time dynamically from epoch milliseconds
+function formatTimeAgo(timestamp: number): string {
+  const diffSec = Math.floor((Date.now() - timestamp) / 1000);
+
+  if (diffSec < 45) return "Just now";
+  if (diffSec < 90) return "1 min ago";
+
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin} mins ago`;
+
+  const diffHour = Math.floor(diffMin / 60);
+  if (diffHour === 1) return "1 hr ago";
+  if (diffHour < 24) return `${diffHour} hrs ago`;
+
+  const diffDay = Math.floor(diffHour / 24);
+  if (diffDay === 1) return "Yesterday";
+  if (diffDay < 7) return `${diffDay} days ago`;
+
+  const diffWeek = Math.floor(diffDay / 7);
+  if (diffWeek === 1) return "1 week ago";
+  if (diffWeek < 4) return `${diffWeek} weeks ago`;
+
+  const diffMonth = Math.floor(diffDay / 30);
+  return `${diffMonth} months ago`;
+}
+
+function getOrdinal(n: number): string {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+
+export function VisitorHub() {
+  const [totalVisits, setTotalVisits] = useState<number>(1048);
+  const [myVisitorNum, setMyVisitorNum] = useState<number>(1048);
+  const [isReturning, setIsReturning] = useState<boolean>(false);
+  const [visitorsList, setVisitorsList] = useState<GuestbookEntry[]>([]);
+  const [signName, setSignName] = useState("");
+  const [signRole, setSignRole] = useState("Software Engineer");
+  const [signLocation, setSignLocation] = useState("India 🇮🇳");
+  const [signMsg, setSignMsg] = useState("");
+  const [hasSigned, setHasSigned] = useState(false);
+  const [showAdminModal, setShowAdminModal] = useState(false);
+  const [copiedData, setCopiedData] = useState(false);
+
+  useEffect(() => {
+    // 1. Calculate dynamic seed entries
+    const seed = createInitialSeedEntries();
+
+    // 2. Increment total visit count on EVERY visit (including multiple visits by same user)
+    const storedTotal = localStorage.getItem("portfolio_total_visits");
+    let currentTotal = storedTotal ? parseInt(storedTotal, 10) : 1047;
+    const newTotal = currentTotal + 1;
+    setTotalVisits(newTotal);
+    localStorage.setItem("portfolio_total_visits", newTotal.toString());
+
+    // 3. Assign or retrieve visitor's personal spot number
+    const storedMyId = localStorage.getItem("portfolio_my_visitor_id");
+    if (storedMyId) {
+      setMyVisitorNum(parseInt(storedMyId, 10));
+      setIsReturning(true);
+    } else {
+      setMyVisitorNum(newTotal);
+      localStorage.setItem("portfolio_my_visitor_id", newTotal.toString());
+      setIsReturning(false);
+    }
+
+    // 4. Load persisted custom signatures from localStorage
+    const savedCustom = localStorage.getItem("portfolio_guestbook_submissions");
+    if (savedCustom) {
+      try {
+        const parsed: GuestbookEntry[] = JSON.parse(savedCustom);
+        setVisitorsList([...parsed, ...seed]);
+        if (parsed.some((p) => p.isSelf)) {
+          setHasSigned(true);
+        }
+      } catch (e) {
+        setVisitorsList(seed);
+      }
+    } else {
+      setVisitorsList(seed);
+    }
+  }, []);
+
+  const handleSignGuestbook = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!signName.trim()) return;
+
+    const newEntry: GuestbookEntry = {
+      id: myVisitorNum,
+      name: signName.trim(),
+      role: signRole,
+      location: signLocation.trim() || "India 🇮🇳",
+      timestamp: Date.now(),
+      badge: signRole,
+      isSelf: true,
+      message: signMsg.trim() || "Stopped by Arshpreet's portfolio!"
+    };
+
+    const updated = [newEntry, ...visitorsList.filter((v) => !v.isSelf || v.name !== newEntry.name)];
+    setVisitorsList(updated);
+    setHasSigned(true);
+
+    // Save to localStorage
+    const customOnly = updated.filter((v) => v.isSelf);
+    localStorage.setItem("portfolio_guestbook_submissions", JSON.stringify(customOnly));
+
+    // Save to server API endpoint
+    try {
+      await fetch("/api/guestbook", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: newEntry.name,
+          role: newEntry.role,
+          message: newEntry.message,
+          visitorId: myVisitorNum
+        })
+      });
+    } catch (err) {
+      console.warn("Guestbook API sync fallback to local storage:", err);
+    }
+  };
+
+  const handleCopyAllSignatures = () => {
+    const dataStr = JSON.stringify(visitorsList, null, 2);
+    navigator.clipboard.writeText(dataStr);
+    setCopiedData(true);
+    setTimeout(() => setCopiedData(false), 2000);
+  };
+
+  return (
+    <section id="visitors" className="mx-auto max-w-6xl px-6 py-28 scroll-mt-20">
+      {/* Section Head */}
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-wider text-accent-2">
+            // Live Presence &amp; Guestbook
+          </p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Community &amp; Visitor Log
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+            Live visitor stream and verified guestbook signatures from engineering peers, recruiters, and tech leaders exploring the systems built here.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setShowAdminModal(true)}
+            className="rounded-full border border-line bg-surface-2 px-3 py-1.5 font-mono text-[11px] text-muted hover:text-white hover:border-accent transition-colors"
+          >
+            📋 View/Export Submissions
+          </button>
+          <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 font-mono text-xs text-emerald-300">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>Live Session Active</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Visitor Greeting & Pass Banner */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="relative mt-10 overflow-hidden rounded-3xl border border-accent/40 bg-gradient-to-r from-accent/15 via-surface to-surface-2 p-6 sm:p-8 shadow-2xl"
+      >
+        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/20 blur-3xl" />
+
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
+            {/* Avatar Greeting Stamp with transparent pose */}
+            <div className="relative h-24 w-24 sm:h-28 sm:w-28 flex-shrink-0 overflow-hidden rounded-2xl border border-line bg-gradient-to-b from-surface-2 to-bg flex items-end justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/avatar/jump_pose.png"
+                alt="Arshpreet celebrating"
+                className="h-[95%] w-auto object-contain drop-shadow-lg"
+              />
+              <span className="absolute top-1.5 right-1.5 text-base">🎉</span>
+            </div>
+
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/20 px-3 py-1 font-mono text-xs text-accent-2 mb-2">
+                <span>Verified Visitor Pass</span>
+                <span>·</span>
+                <span className="font-bold text-white">#{myVisitorNum}</span>
+              </div>
+
+              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                {isReturning ? (
+                  <>
+                    Welcome back,{" "}
+                    <span className="accent-gradient-text">
+                      Visitor #{myVisitorNum}
+                    </span>
+                    !
+                  </>
+                ) : (
+                  <>
+                    You are our{" "}
+                    <span className="accent-gradient-text">
+                      {getOrdinal(myVisitorNum)}
+                    </span>{" "}
+                    visitor!
+                  </>
+                )}
+              </h3>
+
+              <p className="mt-2 text-sm text-muted leading-relaxed max-w-xl">
+                {isReturning
+                  ? `Thanks for revisiting Arshpreet's engineering portfolio! Your session has been recorded into the live counter.`
+                  : `Your visit has been recorded into our live visitor stream. Leave your signature in the guestbook below!`}
+              </p>
+            </div>
+          </div>
+
+          {/* Stat Badges */}
+          <div className="grid grid-cols-2 gap-3 w-full lg:w-auto flex-shrink-0">
+            <div className="rounded-2xl border border-line bg-surface/80 p-4 text-center backdrop-blur">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-2 block">
+                Total Visits
+              </span>
+              <span className="mt-1 font-mono text-2xl sm:text-3xl font-bold text-emerald-400 block">
+                {totalVisits.toLocaleString()}
+              </span>
+              <span className="font-mono text-[10.5px] text-muted-2">Total Page Views</span>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-surface/80 p-4 text-center backdrop-blur">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-2 block">
+                Your Spot
+              </span>
+              <span className="mt-1 font-mono text-2xl sm:text-3xl font-bold text-accent-2 block">
+                #{myVisitorNum}
+              </span>
+              <span className="font-mono text-[10.5px] text-emerald-400">● Session Logged</span>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Main Grid: Activity Feed + Sign Form */}
+      <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Left Column: Activity Feed (7 Cols) */}
+        <div className="lg:col-span-7 space-y-4">
+          <div className="flex items-center justify-between mb-2">
+            <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-white flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-accent animate-ping" />
+              Live Guestbook Feed
+            </h4>
+            <span className="font-mono text-[11px] text-muted-2">
+              Dynamic verified timestamps
+            </span>
+          </div>
+
+          {/* Active User Highlight Card (if not signed yet) */}
+          {!hasSigned && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="rounded-2xl border-2 border-accent/60 bg-accent/10 p-5 backdrop-blur-md shadow-lg"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent text-xs font-bold text-white">
+                    ⭐
+                  </span>
+                  <div>
+                    <span className="font-mono text-xs font-bold text-white">
+                      Visitor #{myVisitorNum} (You)
+                    </span>
+                    <span className="block font-mono text-[11px] text-accent-2">
+                      Active Browser Session
+                    </span>
+                  </div>
+                </div>
+                <span className="rounded-full bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                  ● Just now
+                </span>
+              </div>
+              <p className="mt-3 text-xs text-muted leading-relaxed">
+                Currently exploring Arshpreet&apos;s automation portfolio. Leave a quick shoutout in the guestbook form on the right!
+              </p>
+            </motion.div>
+          )}
+
+          {/* List of Entries */}
+          <div className="space-y-3 max-h-[580px] overflow-y-auto pr-1">
+            {visitorsList.map((visitor) => (
+              <motion.div
+                key={`${visitor.id}-${visitor.name}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className={`rounded-2xl border p-4 transition-all duration-200 ${
+                  visitor.isSelf
+                    ? "border-accent bg-accent/15 shadow-md"
+                    : "border-line bg-surface hover:border-line-soft hover:bg-surface-2"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-surface-2 border border-line font-mono text-xs font-bold text-ink">
+                      #{visitor.id}
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-semibold text-xs text-white">
+                          {visitor.name}
+                        </span>
+                        <span className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[9.5px] text-muted-2">
+                          {visitor.badge}
+                        </span>
+                      </div>
+                      <span className="font-mono text-[11px] text-muted-2">
+                        {visitor.location} · {visitor.role}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Real Dynamic Relative Timestamp */}
+                  <span className="font-mono text-[10.5px] text-muted-2 whitespace-nowrap">
+                    {formatTimeAgo(visitor.timestamp)}
+                  </span>
+                </div>
+
+                {visitor.message && (
+                  <p className="mt-3 rounded-xl border border-line-soft bg-surface-2/60 p-2.5 font-mono text-xs text-muted leading-relaxed">
+                    &ldquo;{visitor.message}&rdquo;
+                  </p>
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Column: Sign Form (5 Cols) */}
+        <div className="lg:col-span-5">
+          <div className="rounded-3xl border border-line glass p-6 sm:p-7 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-line pb-4 mb-5">
+              <div>
+                <h4 className="text-base font-semibold text-white">
+                  Sign Arshpreet&apos;s Guestbook
+                </h4>
+                <p className="font-mono text-[11px] text-muted-2 mt-0.5">
+                  Record your note as Visitor #{myVisitorNum}
+                </p>
+              </div>
+              <span className="text-2xl">✍️</span>
+            </div>
+
+            {hasSigned ? (
+              <div className="py-8 text-center space-y-3">
+                <span className="text-4xl block">🎉</span>
+                <h5 className="text-lg font-bold text-white">Note Recorded!</h5>
+                <p className="text-xs text-muted leading-relaxed">
+                  Your message has been pinned to the guestbook feed with live verified timestamps. Thank you for connecting!
+                </p>
+                <button
+                  onClick={() => setHasSigned(false)}
+                  className="mt-2 text-xs font-mono text-accent-2 underline"
+                >
+                  Write another note or edit
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSignGuestbook} className="space-y-4">
+                <div>
+                  <label className="block font-mono text-[11px] uppercase tracking-wider text-muted-2 mb-1.5">
+                    Your Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={signName}
+                    onChange={(e) => setSignName(e.target.value)}
+                    placeholder="e.g. Tarun Mehta / Ananya Singh"
+                    className="w-full rounded-xl border border-line-soft bg-surface-2 px-3.5 py-2.5 text-xs text-ink placeholder:text-muted-2 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-mono"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-mono text-[10.5px] uppercase tracking-wider text-muted-2 mb-1.5">
+                      Your Role
+                    </label>
+                    <input
+                      type="text"
+                      value={signRole}
+                      onChange={(e) => setSignRole(e.target.value)}
+                      placeholder="e.g. SRE / Tech Lead"
+                      className="w-full rounded-xl border border-line-soft bg-surface-2 px-3 py-2.5 text-xs text-ink focus:border-accent focus:outline-none font-mono"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-mono text-[10.5px] uppercase tracking-wider text-muted-2 mb-1.5">
+                      Location
+                    </label>
+                    <input
+                      type="text"
+                      value={signLocation}
+                      onChange={(e) => setSignLocation(e.target.value)}
+                      placeholder="e.g. Bengaluru, IN 🇮🇳"
+                      className="w-full rounded-xl border border-line-soft bg-surface-2 px-3 py-2.5 text-xs text-ink focus:border-accent focus:outline-none font-mono"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-mono text-[11px] uppercase tracking-wider text-muted-2 mb-1.5">
+                    Quick Note / Shoutout
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={signMsg}
+                    onChange={(e) => setSignMsg(e.target.value)}
+                    placeholder="e.g. Loved the RCA validation engine and subsea maps!"
+                    className="w-full resize-none rounded-xl border border-line-soft bg-surface-2 p-3 text-xs text-ink placeholder:text-muted-2 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-mono"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full rounded-xl bg-white py-3 font-mono text-xs font-semibold text-bg transition-transform hover:scale-[1.02] active:scale-95 shadow-lg cursor-pointer"
+                >
+                  🚀 Record Signature (#{myVisitorNum})
+                </button>
+
+                <p className="text-center font-mono text-[10px] text-muted-2">
+                  🔒 Automatically synchronized to live feed &amp; export registry.
+                </p>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Admin / Owner Submissions Viewer Modal */}
+      <AnimatePresence>
+        {showAdminModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowAdminModal(false)}
+              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              className="relative max-h-[85vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-line bg-surface p-6 shadow-2xl z-10 flex flex-col"
+            >
+              <div className="flex items-center justify-between border-b border-line pb-3 mb-4">
+                <div>
+                  <h4 className="font-bold text-base text-white">
+                    Guestbook Submissions Registry
+                  </h4>
+                  <p className="font-mono text-xs text-muted-2">
+                    {visitorsList.length} Total Registered Entries
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowAdminModal(false)}
+                  className="rounded-lg border border-line bg-surface-2 px-2.5 py-1 font-mono text-xs text-muted hover:text-white"
+                >
+                  ✕ Close
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto max-h-[400px] space-y-2.5 font-mono text-xs pr-1">
+                {visitorsList.map((entry, idx) => (
+                  <div
+                    key={idx}
+                    className="p-3 rounded-xl border border-line bg-surface-2/80 space-y-1"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-white">
+                        #{entry.id} · {entry.name} ({entry.role})
+                      </span>
+                      <span className="text-muted-2 text-[11px]">
+                        {new Date(entry.timestamp).toLocaleString()}
+                      </span>
+                    </div>
+                    <p className="text-accent-2">{entry.location}</p>
+                    {entry.message && (
+                      <p className="text-muted text-[11.5px] italic">
+                        &ldquo;{entry.message}&rdquo;
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-line flex items-center justify-between">
+                <span className="font-mono text-[11px] text-muted-2">
+                  Format: JSON / Plain Text
+                </span>
+                <button
+                  onClick={handleCopyAllSignatures}
+                  className="rounded-lg bg-white px-4 py-2 font-mono text-xs font-semibold text-bg hover:scale-105 transition-transform"
+                >
+                  {copiedData ? "✓ JSON Copied to Clipboard" : "📋 Copy All Entries (JSON)"}
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

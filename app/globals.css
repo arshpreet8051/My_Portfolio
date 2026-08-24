@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  border-color: theme("colors.line");
+}
+
+html {
+  scroll-behavior: smooth;
+  background: theme("colors.bg");
+  overflow-x: hidden;
+}
+
+body {
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(110, 107, 244, 0.16), transparent),
+    theme("colors.bg");
+  color: theme("colors.ink");
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: theme("colors.accent");
+  color: white;
+}
+
+/* thin, subtle scrollbar to match the minimal aesthetic */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.14);
+  border-radius: 999px;
+  border: 2px solid theme("colors.bg");
+}
+
+@layer utilities {
+  .glass {
+    background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .glass-hover {
+    transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+  }
+  .glass-hover:hover {
+    border-color: rgba(255,255,255,0.18);
+    box-shadow: 0 20px 60px -20px rgba(110,107,244,0.35);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #ffffff 0%, #b8b9c4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .accent-gradient-text {
+    background: linear-gradient(135deg, #6e6bf4 0%, #a06bf7 50%, #e96bd8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* radial spotlight that follows --x / --y custom props, set via JS onMouseMove */
+  .spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(400px circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.08), transparent 60%);
+    opacity: 0;
+    transition: opacity .3s ease;
+    pointer-events: none;
+  }
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
