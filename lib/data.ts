@@ -195,7 +195,7 @@ export const techLogos = [
   { name: "Tailwind", slug: "tailwindcss" },
   { name: "Git", slug: "git" },
   { name: "Linux", slug: "linux" },
-  { name: "AWS", slug: "amazonwebservices" }
+  { name: "AWS", slug: "amazonaws" }
 ];
 
 export interface MusicTrack {

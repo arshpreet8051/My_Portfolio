@@ -6,25 +6,19 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { PageLoader } from "@/components/PageLoader";
 
-// Dynamically imported heavy components — code-split & deferred
-const Experience = dynamic(() => import("@/components/Experience").then(m => ({ default: m.Experience })), { ssr: false });
-const SectionHead = dynamic(() => import("@/components/Experience").then(m => ({ default: m.SectionHead })), { ssr: false });
-const ProjectBento = dynamic(() => import("@/components/ProjectBento").then(m => ({ default: m.ProjectBento })), { ssr: false });
-const DeveloperCli = dynamic(() => import("@/components/DeveloperCli").then(m => ({ default: m.DeveloperCli })), { ssr: false });
-const VisitorHub = dynamic(() => import("@/components/VisitorHub").then(m => ({ default: m.VisitorHub })), { ssr: false });
-const HighlightsWall = dynamic(() => import("@/components/HighlightsWall").then(m => ({ default: m.HighlightsWall })), { ssr: false });
-const InspirationShowcase = dynamic(() => import("@/components/InspirationShowcase").then(m => ({ default: m.InspirationShowcase })), { ssr: false });
-const InterestsSection = dynamic(() => import("@/components/InterestsSection").then(m => ({ default: m.InterestsSection })), { ssr: false });
-const MusicSection = dynamic(() => import("@/components/MusicSection").then(m => ({ default: m.MusicSection })), { ssr: false });
-const TechMarquee = dynamic(() => import("@/components/TechMarquee").then(m => ({ default: m.TechMarquee })), { ssr: false });
-const TerminalModal = dynamic(() => import("@/components/TerminalModal").then(m => ({ default: m.TerminalModal })), { ssr: false });
-const CommandPalette = dynamic(() => import("@/components/CommandPalette").then(m => ({ default: m.CommandPalette })), { ssr: false });
-const ShortcutsModal = dynamic(() => import("@/components/ShortcutsModal").then(m => ({ default: m.ShortcutsModal })), { ssr: false });
-const Skills = dynamic(() => import("@/components/Sections").then(m => ({ default: m.Skills })), { ssr: false });
-const EducationAndAchievements = dynamic(() => import("@/components/Sections").then(m => ({ default: m.EducationAndAchievements })), { ssr: false });
-const PublicationsSection = dynamic(() => import("@/components/Sections").then(m => ({ default: m.PublicationsSection })), { ssr: false });
-const Contact = dynamic(() => import("@/components/Sections").then(m => ({ default: m.Contact })), { ssr: false });
-const Footer = dynamic(() => import("@/components/Sections").then(m => ({ default: m.Footer })), { ssr: false });
+import { Experience, SectionHead } from "@/components/Experience";
+import { ProjectBento } from "@/components/ProjectBento";
+import { DeveloperCli } from "@/components/DeveloperCli";
+import { VisitorHub } from "@/components/VisitorHub";
+import { HighlightsWall } from "@/components/HighlightsWall";
+import { InspirationShowcase } from "@/components/InspirationShowcase";
+import { InterestsSection } from "@/components/InterestsSection";
+import { MusicSection } from "@/components/MusicSection";
+import { TechMarquee } from "@/components/TechMarquee";
+import { TerminalModal } from "@/components/TerminalModal";
+import { CommandPalette } from "@/components/CommandPalette";
+import { ShortcutsModal } from "@/components/ShortcutsModal";
+import { Skills, EducationAndAchievements, PublicationsSection, Contact, Footer } from "@/components/Sections";
 
 export default function Page() {
   const [terminalOpen, setTerminalOpen] = useState(false);

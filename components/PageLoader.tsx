@@ -29,7 +29,7 @@ export function PageLoader({ onDone }: { onDone: () => void }) {
 
     // Animate progress bar via rAF
     const startTime = Date.now();
-    const duration = 1700;
+    const duration = 3000;
     let raf: number;
     const progressFrame = () => {
       const elapsed = Date.now() - startTime;

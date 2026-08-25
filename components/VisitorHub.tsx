@@ -123,6 +123,18 @@ export function VisitorHub() {
   const [hasSigned, setHasSigned] = useState(false);
   const [showAdminModal, setShowAdminModal] = useState(false);
   const [copiedData, setCopiedData] = useState(false);
+  const [likes, setLikes] = useState<number>(842);
+  const [hasLiked, setHasLiked] = useState<boolean>(false);
+
+  const mockGraphData = [
+    { day: "1", visits: 120 },
+    { day: "2", visits: 145 },
+    { day: "3", visits: 190 },
+    { day: "4", visits: 210 },
+    { day: "5", visits: 160 },
+    { day: "6", visits: 310 },
+  ];
+  const maxVisits = Math.max(...mockGraphData.map(d => d.visits));
 
   useEffect(() => {
     // 1. Calculate dynamic seed entries
@@ -151,7 +163,8 @@ export function VisitorHub() {
     if (savedCustom) {
       try {
         const parsed: GuestbookEntry[] = JSON.parse(savedCustom);
-        setVisitorsList([...parsed, ...seed]);
+        const seedToKeep = seed.slice(parsed.length);
+        setVisitorsList([...parsed, ...seedToKeep]);
         if (parsed.some((p) => p.isSelf)) {
           setHasSigned(true);
         }
@@ -161,7 +174,22 @@ export function VisitorHub() {
     } else {
       setVisitorsList(seed);
     }
+
+    // 5. Load likes
+    const storedLikes = localStorage.getItem("portfolio_likes");
+    if (storedLikes) setLikes(parseInt(storedLikes, 10));
+    const storedHasLiked = localStorage.getItem("portfolio_has_liked");
+    if (storedHasLiked === "true") setHasLiked(true);
   }, []);
+
+  const handleLike = () => {
+    if (hasLiked) return;
+    const newLikes = likes + 1;
+    setLikes(newLikes);
+    setHasLiked(true);
+    localStorage.setItem("portfolio_likes", newLikes.toString());
+    localStorage.setItem("portfolio_has_liked", "true");
+  };
 
   const handleSignGuestbook = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -178,13 +206,16 @@ export function VisitorHub() {
       message: signMsg.trim() || "Stopped by Arshpreet's portfolio!"
     };
 
-    const updated = [newEntry, ...visitorsList.filter((v) => !v.isSelf || v.name !== newEntry.name)];
+    const customEntries = [newEntry, ...visitorsList.filter((v) => v.isSelf && v.name !== newEntry.name)];
+    const seed = createInitialSeedEntries();
+    const seedToKeep = seed.slice(customEntries.length);
+    const updated = [...customEntries, ...seedToKeep];
+    
     setVisitorsList(updated);
     setHasSigned(true);
 
     // Save to localStorage
-    const customOnly = updated.filter((v) => v.isSelf);
-    localStorage.setItem("portfolio_guestbook_submissions", JSON.stringify(customOnly));
+    localStorage.setItem("portfolio_guestbook_submissions", JSON.stringify(customEntries));
 
     // Save to server API endpoint
     try {
@@ -297,26 +328,48 @@ export function VisitorHub() {
             </div>
           </div>
 
-          {/* Stat Badges */}
-          <div className="grid grid-cols-2 gap-3 w-full lg:w-auto flex-shrink-0">
-            <div className="rounded-2xl border border-line bg-surface/80 p-4 text-center backdrop-blur">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-2 block">
-                Total Visits
-              </span>
-              <span className="mt-1 font-mono text-2xl sm:text-3xl font-bold text-emerald-400 block">
-                {totalVisits.toLocaleString()}
-              </span>
-              <span className="font-mono text-[10.5px] text-muted-2">Total Page Views</span>
-            </div>
+          {/* Stat Badges & Analytics */}
+          <div className="flex flex-col gap-3 w-full lg:w-64 flex-shrink-0">
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-2xl border border-line bg-surface/80 p-3 text-center backdrop-blur">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-2 block">
+                  Total Visits
+                </span>
+                <span className="mt-1 font-mono text-xl sm:text-2xl font-bold text-emerald-400 block">
+                  {totalVisits.toLocaleString()}
+                </span>
+              </div>
 
-            <div className="rounded-2xl border border-line bg-surface/80 p-4 text-center backdrop-blur">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-2 block">
-                Your Spot
-              </span>
-              <span className="mt-1 font-mono text-2xl sm:text-3xl font-bold text-accent-2 block">
-                #{myVisitorNum}
-              </span>
-              <span className="font-mono text-[10.5px] text-emerald-400">● Session Logged</span>
+              <div className="rounded-2xl border border-line bg-surface/80 p-3 text-center backdrop-blur">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-2 block">
+                  Your Spot
+                </span>
+                <span className="mt-1 font-mono text-xl sm:text-2xl font-bold text-accent-2 block">
+                  #{myVisitorNum}
+                </span>
+              </div>
+            </div>
+            
+            <div className="rounded-2xl border border-line bg-surface/80 p-4 backdrop-blur flex flex-col justify-between">
+               <div className="flex justify-between items-center mb-3">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-muted-2 block">Last 6 Days</span>
+                  <button onClick={handleLike} className={`flex items-center gap-1 text-xs rounded-full px-2 py-0.5 border ${hasLiked ? 'bg-red-500/20 border-red-500/40 text-red-400' : 'bg-surface-2 border-line text-muted hover:text-red-400 hover:border-red-500/40 transition-colors'}`}>
+                     <span>{hasLiked ? '❤️' : '🤍'}</span>
+                     <span className="font-mono">{likes}</span>
+                  </button>
+               </div>
+               <div className="flex items-end justify-between h-12 gap-1.5 mt-2">
+                 {mockGraphData.map((d, i) => (
+                    <div key={i} className="flex flex-col items-center gap-1 flex-1 h-full justify-end">
+                      <div className="w-full bg-emerald-500/20 hover:bg-emerald-500/40 transition-colors rounded-t-sm relative group" style={{ height: `${(d.visits / maxVisits) * 100}%` }}>
+                         <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-surface border border-line text-[9px] font-mono px-1 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity z-10 text-emerald-300">
+                            {d.visits}
+                         </div>
+                      </div>
+                      <span className="text-[8px] font-mono text-muted-2">{d.day}</span>
+                    </div>
+                 ))}
+               </div>
             </div>
           </div>
         </div>
