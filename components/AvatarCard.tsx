@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTilt } from "@/components/ui/useTilt";
 
+
 export interface AvatarPose {
   id: string;
   name: string;
