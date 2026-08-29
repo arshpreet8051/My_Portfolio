@@ -95,14 +95,14 @@ function formatTimeAgo(timestamp: number): string {
 
   const diffDay = Math.floor(diffHour / 24);
   if (diffDay === 1) return "Yesterday";
-  if (diffDay < 7) return `${diffDay} days ago`;
-
-  const diffWeek = Math.floor(diffDay / 7);
-  if (diffWeek === 1) return "1 week ago";
-  if (diffWeek < 4) return `${diffWeek} weeks ago`;
-
-  const diffMonth = Math.floor(diffDay / 30);
-  return `${diffMonth} months ago`;
+  const seconds = Math.floor((Date.now() - timestamp) / 1000);
+  if (seconds < 60) return "Just now";
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  return `${days}d ago`;
 }
 
 function getOrdinal(n: number): string {
@@ -112,9 +112,9 @@ function getOrdinal(n: number): string {
 }
 
 export function VisitorHub() {
-  const [totalVisits, setTotalVisits] = useState<number>(1048);
-  const [myVisitorNum, setMyVisitorNum] = useState<number>(1048);
-  const [isReturning, setIsReturning] = useState<boolean>(false);
+  const [totalVisits, setTotalVisits] = useState(1047);
+  const [myVisitorNum, setMyVisitorNum] = useState(0);
+  const [isReturning, setIsReturning] = useState(false);
   const [visitorsList, setVisitorsList] = useState<GuestbookEntry[]>([]);
   const [signName, setSignName] = useState("");
   const [signRole, setSignRole] = useState("Software Engineer");
@@ -127,110 +127,109 @@ export function VisitorHub() {
   const [hasLiked, setHasLiked] = useState<boolean>(false);
 
   const mockGraphData = [
-    { day: "1", visits: 120 },
-    { day: "2", visits: 145 },
-    { day: "3", visits: 190 },
-    { day: "4", visits: 210 },
-    { day: "5", visits: 160 },
+    { day: "1", visits: 142 },
+    { day: "2", visits: 185 },
+    { day: "3", visits: 130 },
+    { day: "4", visits: 250 },
+    { day: "5", visits: 215 },
     { day: "6", visits: 310 },
   ];
   const maxVisits = Math.max(...mockGraphData.map(d => d.visits));
 
   useEffect(() => {
-    // 1. Calculate dynamic seed entries
-    const seed = createInitialSeedEntries();
-
-    // 2. Increment total visit count on EVERY visit (including multiple visits by same user)
-    const storedTotal = localStorage.getItem("portfolio_total_visits");
-    let currentTotal = storedTotal ? parseInt(storedTotal, 10) : 1047;
-    const newTotal = currentTotal + 1;
-    setTotalVisits(newTotal);
-    localStorage.setItem("portfolio_total_visits", newTotal.toString());
-
-    // 3. Assign or retrieve visitor's personal spot number
     const storedMyId = localStorage.getItem("portfolio_my_visitor_id");
-    if (storedMyId) {
-      setMyVisitorNum(parseInt(storedMyId, 10));
-      setIsReturning(true);
-    } else {
-      setMyVisitorNum(newTotal);
-      localStorage.setItem("portfolio_my_visitor_id", newTotal.toString());
-      setIsReturning(false);
-    }
-
-    // 4. Load persisted custom signatures from localStorage
-    const savedCustom = localStorage.getItem("portfolio_guestbook_submissions");
-    if (savedCustom) {
-      try {
-        const parsed: GuestbookEntry[] = JSON.parse(savedCustom);
-        const seedToKeep = seed.slice(parsed.length);
-        setVisitorsList([...parsed, ...seedToKeep]);
-        if (parsed.some((p) => p.isSelf)) {
-          setHasSigned(true);
-        }
-      } catch (e) {
-        setVisitorsList(seed);
-      }
-    } else {
-      setVisitorsList(seed);
-    }
-
-    // 5. Load likes
-    const storedLikes = localStorage.getItem("portfolio_likes");
-    if (storedLikes) setLikes(parseInt(storedLikes, 10));
     const storedHasLiked = localStorage.getItem("portfolio_has_liked");
+    const storedHasSigned = localStorage.getItem("portfolio_has_signed");
+
     if (storedHasLiked === "true") setHasLiked(true);
+    if (storedHasSigned === "true") setHasSigned(true);
+
+    const statsRef = doc(db, "portfolio", "stats");
+    const unsubscribeStats = onSnapshot(statsRef, (docSnap) => {
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        setLikes(data.likes || 842);
+        setTotalVisits(data.totalVisits || 1047);
+
+        if (!storedMyId) {
+          const newId = (data.totalVisits || 1047) + 1;
+          setMyVisitorNum(newId);
+          setIsReturning(false);
+          localStorage.setItem("portfolio_my_visitor_id", newId.toString());
+          
+          updateDoc(statsRef, {
+            totalVisits: increment(1)
+          }).catch(console.error);
+        } else {
+          setMyVisitorNum(parseInt(storedMyId, 10));
+          setIsReturning(true);
+        }
+      } else {
+        setDoc(statsRef, { likes: 842, totalVisits: 1047 });
+      }
+    });
+
+    const q = query(collection(db, "guestbook"), orderBy("timestamp", "desc"));
+    const unsubscribeGuestbook = onSnapshot(q, (snapshot) => {
+      const entries: GuestbookEntry[] = [];
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        entries.push({
+          id: data.id,
+          name: data.name,
+          role: data.role,
+          location: data.location,
+          timestamp: data.timestamp ? data.timestamp.toMillis() : Date.now(),
+          badge: data.badge,
+          message: data.message,
+          isSelf: storedMyId ? data.id === parseInt(storedMyId, 10) : false
+        });
+      });
+      
+      const seed = createInitialSeedEntries();
+      const seedToKeep = seed.slice(entries.length);
+      setVisitorsList([...entries, ...seedToKeep]);
+    });
+
+    return () => {
+      unsubscribeStats();
+      unsubscribeGuestbook();
+    };
   }, []);
 
-  const handleLike = () => {
+  const handleLike = async () => {
     if (hasLiked) return;
-    const newLikes = likes + 1;
-    setLikes(newLikes);
     setHasLiked(true);
-    localStorage.setItem("portfolio_likes", newLikes.toString());
+    setLikes(prev => prev + 1);
     localStorage.setItem("portfolio_has_liked", "true");
+
+    const statsRef = doc(db, "portfolio", "stats");
+    try {
+      await updateDoc(statsRef, { likes: increment(1) });
+    } catch (e) {
+      console.error("Error liking:", e);
+    }
   };
 
   const handleSignGuestbook = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!signName.trim()) return;
 
-    const newEntry: GuestbookEntry = {
-      id: myVisitorNum,
-      name: signName.trim(),
-      role: signRole,
-      location: signLocation.trim() || "India 🇮🇳",
-      timestamp: Date.now(),
-      badge: signRole,
-      isSelf: true,
-      message: signMsg.trim() || "Stopped by Arshpreet's portfolio!"
-    };
-
-    const customEntries = [newEntry, ...visitorsList.filter((v) => v.isSelf && v.name !== newEntry.name)];
-    const seed = createInitialSeedEntries();
-    const seedToKeep = seed.slice(customEntries.length);
-    const updated = [...customEntries, ...seedToKeep];
-    
-    setVisitorsList(updated);
     setHasSigned(true);
+    localStorage.setItem("portfolio_has_signed", "true");
 
-    // Save to localStorage
-    localStorage.setItem("portfolio_guestbook_submissions", JSON.stringify(customEntries));
-
-    // Save to server API endpoint
     try {
-      await fetch("/api/guestbook", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: newEntry.name,
-          role: newEntry.role,
-          message: newEntry.message,
-          visitorId: myVisitorNum
-        })
+      await addDoc(collection(db, "guestbook"), {
+        id: myVisitorNum,
+        name: signName.trim(),
+        role: signRole || "Engineering Peer",
+        location: signLocation.trim() || "India 🇮🇳",
+        timestamp: serverTimestamp(),
+        badge: signRole || "Peer",
+        message: signMsg.trim() || "Stopped by Arshpreet's portfolio!"
       });
     } catch (err) {
-      console.warn("Guestbook API sync fallback to local storage:", err);
+      console.warn("Guestbook sync error:", err);
     }
   };
 
@@ -286,7 +285,7 @@ export function VisitorHub() {
             <div className="relative h-24 w-24 sm:h-28 sm:w-28 flex-shrink-0 overflow-hidden rounded-2xl border border-line bg-gradient-to-b from-surface-2 to-bg flex items-end justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/avatar/jump_pose.png"
+                src="/avatar/jump_pose.webp"
                 alt="Arshpreet celebrating"
                 className="h-[95%] w-auto object-contain drop-shadow-lg"
               />

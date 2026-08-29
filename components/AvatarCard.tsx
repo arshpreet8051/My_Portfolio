@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTilt } from "@/components/ui/useTilt";
 
@@ -23,7 +24,7 @@ export const avatarPoses: AvatarPose[] = [
     name: "Systems Lead",
     shortLabel: "🔥 Swagger Pose",
     tag: "Airtel Systems Lead",
-    src: "/avatar/swagger.png",
+    src: "/avatar/swagger.webp",
     glow: "rgba(168, 85, 247, 0.45)", // purple glow
     roleBadge: "Systems Architect",
     metricBadge: "Best L2 Speaker 🏆",
@@ -34,7 +35,7 @@ export const avatarPoses: AvatarPose[] = [
     name: "Engineer Stance",
     shortLabel: "⚡ Engineer Pose",
     tag: "SubseaOPS Production",
-    src: "/avatar/standing_.png",
+    src: "/avatar/standing.webp",
     glow: "rgba(16, 185, 129, 0.45)", // emerald glow
     roleBadge: "Automation Eng.",
     metricBadge: "−10 min / SR",
@@ -45,7 +46,7 @@ export const avatarPoses: AvatarPose[] = [
     name: "Deep Focus",
     shortLabel: "🧠 Focus Pose",
     tag: "RCA Validation Core",
-    src: "/avatar/sitting_pose.png",
+    src: "/avatar/sitting_pose.webp",
     glow: "rgba(56, 189, 248, 0.45)", // sky glow
     roleBadge: "Python & RAG",
     metricBadge: "3s Log Audit ⚡",
@@ -56,7 +57,7 @@ export const avatarPoses: AvatarPose[] = [
     name: "Breakthrough",
     shortLabel: "🚀 Academic Gold",
     tag: "BTech IT Gold Medalist",
-    src: "/avatar/jump_pose.png",
+    src: "/avatar/jump_pose.webp",
     glow: "rgba(245, 158, 11, 0.45)", // gold/amber glow
     roleBadge: "1st Rank (9.6 GPA)",
     metricBadge: "500+ LeetCode 🎯",
@@ -159,11 +160,12 @@ export function AvatarCard({
             transition={{ type: "spring", stiffness: 240, damping: 20 }}
             className="relative z-10 h-full w-full flex items-end justify-center pb-2"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={activePose.src}
               alt={`Arshpreet Singh - ${activePose.name}`}
-              className="h-[96%] w-auto max-w-full object-contain filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover/stage:scale-105"
+              fill
+              priority
+              className="object-contain filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover/stage:scale-105"
             />
           </motion.div>
         </AnimatePresence>

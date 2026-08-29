@@ -341,7 +341,7 @@ export function DeveloperCli({
           <div className="relative h-10 w-10 overflow-hidden rounded-xl bg-surface-2 border border-line-soft flex items-end justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/avatar/swagger.png"
+              src="/avatar/swagger.webp"
               alt="Arshpreet companion"
               className="h-full w-auto object-contain"
             />

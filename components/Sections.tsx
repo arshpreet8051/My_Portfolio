@@ -114,7 +114,7 @@ export function Contact() {
       <div className="mx-auto mb-6 flex h-28 w-28 items-end justify-center overflow-hidden rounded-full border-2 border-accent/40 bg-gradient-to-b from-surface-2 to-bg shadow-2xl">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/avatar/standing_.png"
+          src="/avatar/standing.webp"
           alt="Arshpreet Singh"
           className="h-[95%] w-auto object-contain drop-shadow-md"
         />
