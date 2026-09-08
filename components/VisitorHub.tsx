@@ -1,7 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { db } from "@/lib/firebase";
+import { doc, onSnapshot, setDoc, updateDoc, increment, collection, query, orderBy, addDoc, serverTimestamp } from "firebase/firestore";
 
 interface GuestbookEntry {
   id: number;
@@ -126,6 +129,9 @@ export function VisitorHub() {
   const [likes, setLikes] = useState<number>(842);
   const [hasLiked, setHasLiked] = useState<boolean>(false);
 
+  // Ref to ensure we only increment the visit counter ONCE per mount, even if onSnapshot fires multiple times
+  const visitCounted = useRef(false);
+
   const mockGraphData = [
     { day: "1", visits: 142 },
     { day: "2", visits: 185 },
@@ -151,20 +157,31 @@ export function VisitorHub() {
         setLikes(data.likes || 842);
         setTotalVisits(data.totalVisits || 1047);
 
-        if (!storedMyId) {
-          const newId = (data.totalVisits || 1047) + 1;
-          setMyVisitorNum(newId);
-          setIsReturning(false);
-          localStorage.setItem("portfolio_my_visitor_id", newId.toString());
-          
-          updateDoc(statsRef, {
-            totalVisits: increment(1)
-          }).catch(console.error);
+        // Only run once per mount — the ref persists across snapshot re-fires
+        if (!visitCounted.current) {
+          visitCounted.current = true; // gate immediately so no second call slips through
+
+          if (!storedMyId) {
+            // Brand-new visitor: assign an ID and increment the counter
+            const newId = (data.totalVisits || 1047) + 1;
+            setMyVisitorNum(newId);
+            setIsReturning(false);
+            localStorage.setItem("portfolio_my_visitor_id", newId.toString());
+            updateDoc(statsRef, { totalVisits: increment(1) }).catch(console.error);
+          } else {
+            // Returning visitor: just restore their number, no increment
+            setMyVisitorNum(parseInt(storedMyId, 10));
+            setIsReturning(true);
+          }
         } else {
-          setMyVisitorNum(parseInt(storedMyId, 10));
-          setIsReturning(true);
+          // Subsequent snapshot fires (e.g. from our own increment or other users):
+          // Update the displayed count but DON'T touch localStorage or increment again
+          if (storedMyId) {
+            setMyVisitorNum(parseInt(storedMyId, 10));
+          }
         }
       } else {
+        // Doc doesn't exist yet — initialise it, then the snapshot will re-fire with the data
         setDoc(statsRef, { likes: 842, totalVisits: 1047 });
       }
     });
@@ -283,11 +300,11 @@ export function VisitorHub() {
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
             {/* Avatar Greeting Stamp with transparent pose */}
             <div className="relative h-24 w-24 sm:h-28 sm:w-28 flex-shrink-0 overflow-hidden rounded-2xl border border-line bg-gradient-to-b from-surface-2 to-bg flex items-end justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/avatar/jump_pose.webp"
                 alt="Arshpreet celebrating"
-                className="h-[95%] w-auto object-contain drop-shadow-lg"
+                fill
+                className="object-contain drop-shadow-lg"
               />
               <span className="absolute top-1.5 right-1.5 text-base">🎉</span>
             </div>

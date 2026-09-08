@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "ARSH// — Automation Engineer @ Airtel · Software & Full-Stack",
+  title: "arshpreet.me",
   description:
     "Automation Engineer (Software Developer) at Airtel — building full-stack B2B platforms, Python automation engines, and real-time data processing pipelines. BTech IT Gold Medalist (9.6 GPA), SCI Springer publication.",
   keywords: [
