@@ -296,8 +296,8 @@ function MusicVisualizerCard({
       transition={{ duration: 0.5 }}
       className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-5 transition-all duration-300 ${
         isActive
-          ? "border-accent bg-accent/15 shadow-[0_0_40px_rgba(110,107,244,0.3)] scale-[1.02]"
-          : "border-line glass hover:border-line-soft hover:bg-surface-2/60"
+          ? "border-accent bg-accent/15 shadow-[0_0_40px_rgba(201,167,109,0.28)] scale-[1.02]"
+          : "border-line glass hover:border-accent/40 hover:bg-surface-2/60"
       }`}
     >
       {/* Ambient glow */}
@@ -328,7 +328,7 @@ function MusicVisualizerCard({
           <button
             onClick={onToggle}
             aria-label={isActive ? "Pause track" : "Play track"}
-            className="absolute bottom-3 right-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white text-bg shadow-2xl transition-transform hover:scale-110 active:scale-95 cursor-pointer"
+            className="absolute bottom-3 right-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-accent text-[#111] shadow-2xl transition-transform hover:scale-110 hover:bg-accent-2 active:scale-95 cursor-pointer"
           >
             {isActive ? (
               <svg width="15" height="15" viewBox="0 0 14 14" fill="currentColor">
@@ -430,10 +430,10 @@ export function MusicSection() {
     <section id="music" className="mx-auto max-w-6xl px-6 py-28 scroll-mt-20">
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-accent-2">
-            // Heavy Rotation &amp; Soundtracks
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.19em] text-accent">
+            10 / Heavy Rotation &amp; Soundtracks
           </p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em] text-ink sm:text-5xl">
             Currently Listening
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">

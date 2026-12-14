@@ -25,7 +25,7 @@ export const avatarPoses: AvatarPose[] = [
     shortLabel: "🔥 Swagger Pose",
     tag: "Airtel Systems Lead",
     src: "/avatar/swagger.webp",
-    glow: "rgba(168, 85, 247, 0.45)", // purple glow
+    glow: "rgba(201, 167, 109, 0.38)", // warm V3 gold glow
     roleBadge: "Systems Architect",
     metricBadge: "Best L2 Speaker 🏆",
     subtext: "Architecting scalable automation & B2B platforms @ Airtel"
@@ -119,6 +119,14 @@ export function AvatarCard({
         title="Click to cycle avatar pose!"
         className="group/stage relative h-[380px] sm:h-[430px] w-full flex items-end justify-center cursor-pointer will-change-transform"
       >
+        {/* V3 Arched Portrait Frame Backdrop */}
+        <div
+          className="pointer-events-none absolute inset-x-6 top-12 bottom-4 rounded-t-full rounded-b-[12%] border border-accent/35 -z-0"
+          style={{
+            background: "radial-gradient(ellipse at center, rgba(184, 153, 97, 0.16), transparent 68%)"
+          }}
+        />
+
         {/* Floating Accent Badges (Left & Right of the character) */}
         <motion.div
           key={`role-${activePose.id}`}
@@ -192,7 +200,7 @@ export function AvatarCard({
             onClick={() => handleSelect(idx)}
             className={`rounded-full px-3 py-1.5 font-mono text-[11px] transition-all ${
               activeIdx === idx
-                ? "border border-accent bg-accent/25 text-white font-semibold shadow-[0_0_15px_rgba(110,107,244,0.4)] scale-105"
+                ? "border border-accent bg-accent/20 text-ink font-semibold shadow-[0_0_18px_rgba(201,167,109,0.35)] scale-105"
                 : "border border-line bg-surface-2 text-muted-2 hover:border-line-soft hover:text-muted"
             }`}
           >

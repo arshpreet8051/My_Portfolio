@@ -325,10 +325,10 @@ export function DeveloperCli({
       {/* Section Head */}
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-accent-2">
-            // Interactive Developer Shell
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.19em] text-accent">
+            06 / Interactive Developer Shell
           </p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em] text-ink sm:text-5xl">
             Live Systems CLI &amp; NOC Telemetry
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">

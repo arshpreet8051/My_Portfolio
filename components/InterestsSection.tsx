@@ -105,10 +105,10 @@ export function InterestsSection() {
   return (
     <section id="interests" className="mx-auto max-w-6xl px-6 py-28 scroll-mt-20">
       <div>
-        <p className="font-mono text-[11px] uppercase tracking-wider text-accent-2">
-          // Off-Duty &amp; Perspectives
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.19em] text-accent">
+          11 / Off-Duty &amp; Perspectives
         </p>
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em] text-ink sm:text-5xl">
           What shapes the mindset outside the terminal.
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">

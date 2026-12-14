@@ -28,9 +28,10 @@ export function Quality360CaseStudy() {
   }, [lightboxOpen]);
 
   return (
-    <section id="quality360" className="mx-auto max-w-6xl px-6 py-20 scroll-mt-20">
+    <section id="quality360" className="mx-auto max-w-6xl px-6 py-24 scroll-mt-20">
       <SectionHead
-        eyebrow="Flagship Project"
+        num="02"
+        eyebrow="FLAGSHIP PROJECT"
         title="One platform. A new way of working."
         subtitle="Quality360 — an in-house quality and operations governance platform built for GSMC workflows."
       />

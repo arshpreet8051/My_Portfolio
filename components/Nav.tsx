@@ -5,14 +5,14 @@ import { SoundToggle } from "@/components/SoundToggle";
 import { personalInfo } from "@/lib/data";
 
 const links = [
+  { href: "#impact", label: "Impact" },
+  { href: "#quality360", label: "Quality360" },
   { href: "#work", label: "Work" },
   { href: "#terminal", label: "CLI" },
   { href: "#visitors", label: "Visitors" },
-  { href: "#experience", label: "Experience" },
+  { href: "#experience", label: "About" },
   { href: "#highlights", label: "Highlights" },
-  { href: "#music", label: "Music" },
-  { href: "#skills", label: "Stack" },
-  { href: "#inspiration", label: "Inspiration" }
+  { href: "#music", label: "Music" }
 ];
 
 export function Nav({
@@ -42,15 +42,17 @@ export function Nav({
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        scrolled ? "border-b border-line bg-bg/85 backdrop-blur-xl" : "border-b border-transparent"
+        scrolled ? "border-b border-line bg-bg/90 backdrop-blur-xl" : "border-b border-line/60 bg-bg/50 backdrop-blur-md"
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         {/* Logo & Dynamic Visitor Counter Badge */}
         <div className="flex items-center gap-3">
-          <a href="#top" className="font-mono text-sm font-bold tracking-tight text-ink flex items-center gap-0.5">
-            <span className="text-white">ARSH</span>
-            <span className="text-accent-2 font-black">//</span>
+          <a href="#top" className="font-sans text-sm font-extrabold tracking-[0.06em] text-ink flex items-center gap-0.5">
+            <span>ARSH</span>
+            <span className="text-accent px-1">/</span>
+            <span>SINGH</span>
+            <span className="text-accent">.</span>
           </a>
           <a
             href="#visitors"
@@ -118,7 +120,7 @@ export function Nav({
           {/* Contact button */}
           <a
             href="#contact"
-            className="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-bg transition-transform hover:scale-105 shadow-md"
+            className="rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-[#111] transition-transform hover:scale-105 hover:bg-accent-2 shadow-md"
           >
             Contact
           </a>

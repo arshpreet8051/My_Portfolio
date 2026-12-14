@@ -60,12 +60,12 @@ export function PageLoader({ onDone }: { onDone: () => void }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.03 }}
           transition={{ duration: 0.55, ease: "easeInOut" }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#050508] overflow-hidden"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#090a0b] overflow-hidden"
         >
           {/* Ambient radial glows */}
           <div className="pointer-events-none absolute inset-0">
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(110,107,244,0.18)_0%,transparent_70%)] blur-2xl" />
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[300px] w-[300px] rounded-full bg-[radial-gradient(circle,rgba(160,107,247,0.12)_0%,transparent_70%)] blur-xl" />
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(201,167,109,0.16)_0%,transparent_70%)] blur-2xl" />
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[300px] w-[300px] rounded-full bg-[radial-gradient(circle,rgba(217,188,134,0.1)_0%,transparent_70%)] blur-xl" />
           </div>
 
           {/* Subtle animated grid overlay */}
@@ -91,16 +91,16 @@ export function PageLoader({ onDone }: { onDone: () => void }) {
                 className="font-mono text-4xl font-bold tracking-tighter select-none"
                 style={{
                   background:
-                    "linear-gradient(135deg, #ffffff 0%, #6e6bf4 50%, #a06bf7 100%)",
+                    "linear-gradient(135deg, #f3eee5 0%, #d9bc86 55%, #c9a76d 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   backgroundClip: "text",
                 }}
               >
-                ARSH//
+                ARSH / SINGH.
               </span>
-              <span className="font-mono text-[10px] tracking-[0.25em] text-white/30 uppercase">
-                Portfolio · v2.0
+              <span className="font-mono text-[10px] tracking-[0.25em] text-[#f3eee5]/35 uppercase">
+                Portfolio · v3.0
               </span>
             </motion.div>
 
@@ -114,13 +114,13 @@ export function PageLoader({ onDone }: { onDone: () => void }) {
             >
               {LINES.slice(0, lineIndex + 1).map((line, i) => (
                 <div key={i} className="flex items-center gap-2 leading-relaxed">
-                  <span className="text-[#6e6bf4]">›</span>
-                  <span className={i === lineIndex ? "text-white/70" : "text-white/25"}>
+                  <span className="text-[#c9a76d]">›</span>
+                  <span className={i === lineIndex ? "text-[#f3eee5]/80" : "text-[#f3eee5]/30"}>
                     {line}
                   </span>
                   {i === lineIndex && i < LINES.length - 1 && (
                     <motion.span
-                      className="inline-block h-3 w-[2px] bg-[#6e6bf4]"
+                      className="inline-block h-3 w-[2px] bg-[#c9a76d]"
                       animate={{ opacity: [1, 0, 1] }}
                       transition={{ duration: 0.7, repeat: Infinity }}
                     />
@@ -145,8 +145,8 @@ export function PageLoader({ onDone }: { onDone: () => void }) {
                   className="h-full rounded-full transition-none"
                   style={{
                     width: `${progress}%`,
-                    background: "linear-gradient(90deg, #6e6bf4, #a06bf7, #e96bd8)",
-                    boxShadow: "0 0 12px rgba(110,107,244,0.7)",
+                    background: "linear-gradient(90deg, #9f7f4c, #c9a76d, #f3eee5)",
+                    boxShadow: "0 0 12px rgba(201,167,109,0.65)",
                   }}
                 />
               </div>
@@ -157,7 +157,7 @@ export function PageLoader({ onDone }: { onDone: () => void }) {
               {[0, 1, 2].map((i) => (
                 <motion.span
                   key={i}
-                  className="h-1 w-1 rounded-full bg-[#6e6bf4]"
+                  className="h-1 w-1 rounded-full bg-[#c9a76d]"
                   animate={{ opacity: [0.2, 1, 0.2], scale: [0.8, 1.2, 0.8] }}
                   transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.2 }}
                 />

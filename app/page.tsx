@@ -1,554 +1,207 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import {
-  personalInfo,
-  projects,
-  experience,
-  education,
-  achievements,
-  publications,
-  skills
-} from "@/lib/data";
+import { useState, useEffect, useCallback } from "react";
+import { Nav } from "@/components/Nav";
+import { Hero } from "@/components/Hero";
+import { PageLoader } from "@/components/PageLoader";
+import { ImpactStrip } from "@/components/ImpactStrip";
+import { Quality360CaseStudy } from "@/components/Quality360CaseStudy";
+import { OperationalTransformation } from "@/components/OperationalTransformation";
+import { InProgressSection } from "@/components/InProgressSection";
+import { Experience, SectionHead } from "@/components/Experience";
+import { ProjectBento } from "@/components/ProjectBento";
+import { DeveloperCli } from "@/components/DeveloperCli";
+import { VisitorHub } from "@/components/VisitorHub";
+import { HighlightsWall } from "@/components/HighlightsWall";
 import { InspirationShowcase } from "@/components/InspirationShowcase";
 import { InterestsSection } from "@/components/InterestsSection";
-
-const impact = [
-  { value: "700+", label: "Quality360 users", detail: "Reported monthly user base · Dec 2026" },
-  { value: "10", label: "Service Desk bins", detail: "Automated case allocation across active bins" },
-  { value: "480h", label: "Monthly capacity returned", detail: "Estimated from 16 hours/day × 30 days" },
-  { value: "200+", label: "New hires trained", detail: "Daksh LMS · reported adoption" }
-];
-
-const qualityModules = [
-  "FO & Service Desk audits",
-  "SR sampling & distribution",
-  "JKQ assessments",
-  "DIP checks",
-  "Calibration",
-  "Disputes & re-audits",
-  "Leadership dashboards",
-  "Productivity & KPI reporting"
-];
-
-const operations = [
-  {
-    title: "Service Desk digitization",
-    type: "OPERATIONS AUTOMATION",
-    description:
-      "Case auto-assignment across 10 active bins, advisor productivity views and quality reporting. Removes recurring manual allocation effort.",
-    metric: "16 hours/day",
-    note: "Estimated allocation effort removed"
-  },
-  {
-    title: "Daksh LMS",
-    type: "LEARNING PLATFORM",
-    description:
-      "In-house training and assessment workflows, with role-based access and onboarding visibility.",
-    metric: "200+",
-    note: "New hires trained"
-  },
-  {
-    title: "CFM & fault workflows",
-    type: "NETWORK OPERATIONS",
-    description:
-      "Proactive fault-management improvements, reporting and operational visibility for faster response.",
-    metric: "Automation",
-    note: "Process and reporting enhancements"
-  }
-];
-
-const future = [
-  {
-    name: "Full-population quality audits",
-    state: "PROTOTYPING",
-    detail:
-      "Exploring rule-based and AI-assisted checks across complete SR journeys, with human review for exceptions."
-  },
-  {
-    name: "Enterprise AI connectivity",
-    state: "EXPLORING",
-    detail:
-      "Gemini and Airtel AI bridge enablement for quality and training use cases; not claimed as deployed."
-  },
-  {
-    name: "Care Manager live API",
-    state: "REQUIREMENTS",
-    detail: "Live Service Desk mail data integration, pending implementation and validation."
-  }
-];
-
-const reveal = {
-  initial: { opacity: 0, y: 25 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.12 },
-  transition: { duration: 0.7 }
-};
-
-function Heading({
-  n,
-  eyebrow,
-  title,
-  description
-}: {
-  n: string;
-  eyebrow: string;
-  title: string;
-  description?: string;
-}) {
-  return (
-    <motion.div {...reveal} className="v3-heading">
-      <span className="v3-eyebrow">
-        <b>{n}</b> / {eyebrow}
-      </span>
-      <h2>{title}</h2>
-      {description && <p>{description}</p>}
-    </motion.div>
-  );
-}
+import { MusicSection } from "@/components/MusicSection";
+import { TechMarquee } from "@/components/TechMarquee";
+import { TerminalModal } from "@/components/TerminalModal";
+import { CommandPalette } from "@/components/CommandPalette";
+import { ShortcutsModal } from "@/components/ShortcutsModal";
+import {
+  Skills,
+  EducationAndAchievements,
+  PublicationsSection,
+  Contact,
+  Footer
+} from "@/components/Sections";
 
 export default function Page() {
-  const [menu, setMenu] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
+  const [terminalOpen, setTerminalOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
 
+  const handleLoaderDone = useCallback(() => setLoading(false), []);
+
+  // Global keyboard listeners for ~, ⌘K, ?
   useEffect(() => {
-    const esc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActive(null);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement;
+      if (
+        target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.isContentEditable
+      ) {
+        return;
+      }
+
+      if (e.key === "`" || e.key === "~") {
+        e.preventDefault();
+        setTerminalOpen((prev) => !prev);
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      } else if (e.key === "?") {
+        e.preventDefault();
+        setShortcutsOpen((prev) => !prev);
+      }
     };
-    window.addEventListener("keydown", esc);
-    return () => window.removeEventListener("keydown", esc);
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const links = [
-    ["impact", "Impact"],
-    ["quality360", "Quality360"],
-    ["work", "Projects"],
-    ["about", "About"],
-    ["contact", "Contact"]
-  ];
-
   return (
-    <main className="v3-site">
-      <header className="v3-nav">
-        <a className="v3-brand" href="#top">
-          ARSH<span> / </span> SINGH<span className="v3-dot">.</span>
-        </a>
-        <nav className={menu ? "v3-navlinks open" : "v3-navlinks"}>
-          {links.map(([id, label]) => (
-            <a key={id} onClick={() => setMenu(false)} href={"#" + id}>
-              {label}
-            </a>
-          ))}
-        </nav>
-        <a
-          className="v3-navcta"
-          href={personalInfo.resumeUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Résumé ↗
-        </a>
-        <button
-          className="v3-menu"
-          type="button"
-          aria-label="Toggle navigation"
-          onClick={() => setMenu(!menu)}
-        >
-          {menu ? "Close" : "Menu"}
-        </button>
-      </header>
+    <>
+      {/* Aesthetic fullscreen loader (V3 obsidian & gold theme) */}
+      {loading && <PageLoader onDone={handleLoaderDone} />}
 
-      <section id="top" className="v3-hero">
-        <div className="v3-halo" />
-        <div className="v3-shell v3-hero-grid">
-          <div className="v3-hero-copy">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              className="v3-kicker"
-            >
-              <span className="v3-pulse" /> BUILDING AT THE INTERSECTION OF SOFTWARE &amp; OPERATIONS
-            </motion.div>
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.12 }}
-            >
-              Engineering
-              <br />
-              with <em>impact.</em>
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
-              I&apos;m <strong>Arshpreet Singh.</strong> I build platforms that replace manual
-              processes with dependable software, from the first requirement to production adoption.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-              className="v3-hero-actions"
-            >
-              <a className="v3-button primary" href="#quality360">
-                Explore my work <span>↗</span>
-              </a>
-              <a className="v3-button secondary" href="#contact">
-                Let&apos;s connect ↗
-              </a>
-            </motion.div>
-            <div className="v3-hero-foot">
-              <span>AIRTEL BUSINESS · GURUGRAM</span>
-              <span>SCROLL TO EXPLORE ↓</span>
-            </div>
-          </div>
+      <main className="relative min-h-screen bg-bg text-ink selection:bg-accent selection:text-[#111]">
+        {/* Navigation */}
+        <Nav
+          onOpenTerminal={() => setTerminalOpen(true)}
+          onOpenPalette={() => setPaletteOpen(true)}
+        />
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, x: 30 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="v3-portrait"
-          >
-            <div className="v3-portrait-ring" />
-            <Image
-              src="/avatar/swagger.webp"
-              alt="Illustrated portrait of Arshpreet"
-              fill
-              priority
-              sizes="(max-width: 900px) 80vw, 440px"
-              className="v3-portrait-img"
-            />
-            <span className="v3-portrait-label">01 / BUILDER &amp; PROBLEM SOLVER</span>
-          </motion.div>
+        {/* Hero with V3 Editorial Typography + V2 Interactive 4-Pose Avatar Card */}
+        <Hero
+          onOpenTerminal={() => setTerminalOpen(true)}
+          onOpenPalette={() => setPaletteOpen(true)}
+        />
+
+        {/* Tech Stack Marquee */}
+        <div className="mx-auto max-w-6xl px-6">
+          <TechMarquee />
         </div>
-      </section>
 
-      <section id="impact" className="v3-section v3-impact">
-        <div className="v3-shell">
-          <Heading
-            n="01"
-            eyebrow="THE NUMBERS"
-            title="Outcomes over output."
-            description="A selection of adoption and operational outcomes. Estimated savings are explicitly identified."
-          />
-          <div className="v3-metrics">
-            {impact.map((x, i) => (
-              <motion.article
-                {...reveal}
-                key={x.label}
-                transition={{ duration: 0.6, delay: i * 0.08 }}
-                className="v3-metric"
-              >
-                <strong>{x.value}</strong>
-                <h3>{x.label}</h3>
-                <p>{x.detail}</p>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
+        {/* 01 / Measured Impact Strip */}
+        <ImpactStrip />
 
-      <section id="quality360" className="v3-section v3-quality">
-        <div className="v3-shell">
-          <Heading
-            n="02"
-            eyebrow="FLAGSHIP PROJECT"
-            title="One platform. A new way of working."
-            description="Quality360, an in-house quality and operations platform built for GSMC workflows."
-          />
-          <div className="v3-feature">
-            <div className="v3-feature-copy">
-              <span className="v3-eyebrow">FEATURED CASE STUDY / 2026</span>
-              <h3>
-                Quality<span>360</span>
-              </h3>
-              <p>
-                From spreadsheet-driven audits and disconnected reporting to a unified platform for
-                quality governance, assessments, sampling, disputes and leadership visibility.
-              </p>
-              <div className="v3-feature-list">
-                {qualityModules.map((x) => (
-                  <span key={x}>↗ {x}</span>
-                ))}
-              </div>
-              <div className="v3-feature-bottom">
-                <strong>
-                  700+ <small>users</small>
-                </strong>
-                <span>Live platform · growing adoption</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              className="v3-feature-visual"
-              onClick={() => setActive("Quality360")}
-              aria-label="Expand Quality360 screenshot"
-            >
-              <div className="v3-browser">
-                <i />
-                <i />
-                <i />
-                <span>quality360 / platform preview</span>
-              </div>
-              <div className="v3-feature-image">
-                <Image
-                  src="/projects/quality360.png"
-                  alt="Quality360 interface preview"
-                  fill
-                  sizes="(max-width: 900px) 90vw, 570px"
-                  className="v3-screenshot"
-                />
-              </div>
-              <span className="v3-expand">VIEW SCREENSHOT ↗</span>
-            </button>
-          </div>
-        </div>
-      </section>
+        {/* 02 / Quality360 Flagship Case Study + Screenshot Lightbox */}
+        <Quality360CaseStudy />
 
-      <section id="work" className="v3-section">
-        <div className="v3-shell">
-          <Heading
-            n="03"
+        {/* 03 / Selected Engineering Bento Grid (All Project Screenshots & Lightbox) */}
+        <section id="work" className="mx-auto max-w-6xl px-6 py-24 scroll-mt-20">
+          <SectionHead
+            num="03"
             eyebrow="SELECTED ENGINEERING"
             title="Built for the real world."
-            description="Products, internal platforms and engineering work. Project details retain their original descriptions where independent verification is pending."
+            subtitle="Production systems replacing multi-day spreadsheets, manual NOC follow-ups, and repetitive log analysis."
           />
-          <div className="v3-projects">
-            {projects
-              .filter((p) => !p.title.toLowerCase().includes("quality360"))
-              .map((p, i) => (
-                <motion.article {...reveal} key={p.title} className="v3-project">
-                  <button
-                    type="button"
-                    className="v3-project-img"
-                    onClick={() => setActive(p.title)}
-                    aria-label={"Expand " + p.title}
-                  >
-                    {p.image && (
-                      <Image
-                        src={p.image}
-                        alt={p.title + " preview"}
-                        fill
-                        sizes="(max-width: 700px) 90vw, 480px"
-                        className="v3-screenshot"
-                      />
-                    )}
-                    <span>EXPLORE ↗</span>
-                  </button>
-                  <div className="v3-project-content">
-                    <span className="v3-eyebrow">PROJECT / 0{i + 1}</span>
-                    <h3>{p.title}</h3>
-                    <p>{p.description}</p>
-                    <div className="v3-tags">
-                      {p.tags.slice(0, 5).map((t) => (
-                        <span key={t}>{t}</span>
-                      ))}
-                    </div>
-                    <div className="v3-project-bottom">
-                      <strong>{p.metric}</strong>
-                      {p.githubUrl && (
-                        <a href={p.githubUrl} target="_blank" rel="noreferrer">
-                          GitHub ↗
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
+          <div className="mt-12">
+            <ProjectBento />
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="v3-section v3-operations">
-        <div className="v3-shell">
-          <Heading
-            n="04"
-            eyebrow="OPERATIONAL TRANSFORMATION"
-            title="Less manual. More meaningful."
-            description="Additional initiatives across Service Desk, learning and fault management."
+        {/* 04 / Operational Transformation */}
+        <OperationalTransformation />
+
+        {/* 05 / In Progress & Exploratory Work */}
+        <InProgressSection />
+
+        {/* 06 / Interactive Developer Terminal & Telemetry Stream */}
+        <DeveloperCli onOpenModal={() => setTerminalOpen(true)} />
+
+        {/* 07 / Live Visitors Counter & Guestbook Community */}
+        <VisitorHub />
+
+        {/* 08 / Work Experience Timeline */}
+        <Experience />
+
+        {/* 09 / Milestone Wall & LinkedIn Verified Highlights */}
+        <HighlightsWall />
+
+        {/* 10 / Currently Listening Music Section (All 4 Songs & Custom Visualizers) */}
+        <MusicSection />
+
+        {/* 11 / Off-Duty / Perspectives & Interests (All 3 Photos & Cards) */}
+        <InterestsSection />
+
+        {/* 12 / Skills Matrix */}
+        <Skills />
+
+        {/* Publications Section */}
+        <PublicationsSection />
+
+        {/* Education & Honors */}
+        <EducationAndAchievements />
+
+        {/* 13 / Inspiration Showcase */}
+        <section id="inspiration" className="mx-auto max-w-6xl px-6 py-28 scroll-mt-20">
+          <SectionHead
+            num="13"
+            eyebrow="PRINCIPLES & INSPIRATION"
+            title="First-principles thinkers who shape my craft."
+            subtitle="Engineering pioneers and systems architects whose discipline, minimalism, and originality guide how I architect systems."
           />
-          <div className="v3-op-grid">
-            {operations.map((x, i) => (
-              <motion.article {...reveal} key={x.title} className="v3-op">
-                <span className="v3-eyebrow">
-                  {String(i + 1).padStart(2, "0")} / {x.type}
-                </span>
-                <h3>{x.title}</h3>
-                <p>{x.description}</p>
-                <div>
-                  <strong>{x.metric}</strong>
-                  <span>{x.note}</span>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="v3-section">
-        <div className="v3-shell">
-          <Heading
-            n="05"
-            eyebrow="IN PROGRESS"
-            title="The next frontier."
-            description="Exploratory work, deliberately separated from delivered outcomes."
-          />
-          <div className="v3-future">
-            {future.map((x) => (
-              <motion.div {...reveal} key={x.name} className="v3-future-row">
-                <h3>{x.name}</h3>
-                <p>{x.detail}</p>
-                <span>{x.state}</span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="about" className="v3-section v3-about">
-        <div className="v3-shell">
-          <Heading n="06" eyebrow="THE PERSON BEHIND THE CODE" title="A builder's journey." />
-          <div className="v3-about-grid">
-            <div>
-              <h3>Work &amp; experience</h3>
-              {experience.map((x) => (
-                <div className="v3-timeline" key={x.role}>
-                  <span>{x.time}</span>
-                  <h4>{x.role}</h4>
-                  <p>{x.org}</p>
-                </div>
-              ))}
-              <h3 className="v3-subhead">Education</h3>
-              {education.map((x) => (
-                <div className="v3-timeline" key={x.school}>
-                  <span>{x.meta}</span>
-                  <h4>{x.school}</h4>
-                  <p>{x.detail}</p>
-                </div>
-              ))}
-            </div>
-            <div>
-              <h3>Recognition &amp; research</h3>
-              {achievements.slice(0, 5).map((x) => (
-                <p className="v3-achievement" key={x}>
-                  ✦ {x}
-                </p>
-              ))}
-              {publications.map((x) => (
-                <div className="v3-publication" key={x.title}>
-                  <span className="v3-eyebrow">PUBLICATION / {x.date}</span>
-                  <h4>{x.title}</h4>
-                  <p>{x.publisher}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="v3-section v3-stack">
-        <div className="v3-shell">
-          <Heading n="07" eyebrow="TOOLKIT" title="The tools behind the work." />
-          <div className="v3-stack-grid">
-            {Object.entries(skills).map(([category, items]) => (
-              <div className="v3-stack-group" key={category}>
-                <h3>{category}</h3>
-                <div className="v3-tags">
-                  {items.map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="v3-section v3-personal">
-        <div className="v3-shell">
-          <Heading n="08" eyebrow="BEYOND THE WORK" title="What keeps me curious." />
-          <InterestsSection />
-          <div className="v3-inspiration">
-            <h3>Principles &amp; inspiration</h3>
+          <div className="mt-12">
             <InspirationShowcase />
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="contact" className="v3-contact">
-        <div className="v3-shell">
-          <span className="v3-eyebrow">09 / LET&apos;S TALK</span>
-          <h2>
-            Have a system
-            <br />
-            worth <em>building?</em>
-          </h2>
-          <p>Open to software engineering, platform ownership and automation opportunities.</p>
-          <div className="v3-contact-actions">
-            <a className="v3-button primary" href={"mailto:" + personalInfo.email}>
-              Start a conversation ↗
-            </a>
-            <a
-              className="v3-button secondary"
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noreferrer"
-            >
-              LinkedIn ↗
-            </a>
-            <a
-              className="v3-button secondary"
-              href={personalInfo.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub ↗
-            </a>
-          </div>
-          <footer>
-            <span>© {new Date().getFullYear()} ARSHPREET SINGH</span>
-            <span>BUILT WITH PURPOSE · GURUGRAM, INDIA</span>
-            <a href="#top">BACK TO TOP ↑</a>
-          </footer>
-        </div>
-      </section>
+        {/* 14 / Contact & Outreach */}
+        <Contact />
 
-      {active && (
-        <div
-          className="v3-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Project preview"
-          onClick={() => setActive(null)}
-        >
-          <div className="v3-lightbox-inner" onClick={(e) => e.stopPropagation()}>
-            <button type="button" onClick={() => setActive(null)}>
-              CLOSE ✕
-            </button>
-            <h3>{active}</h3>
-            <div>
-              {(() => {
-                const p = projects.find((x) => x.title === active);
-                const image = p?.image || "/projects/quality360.png";
-                return (
-                  <Image
-                    src={image}
-                    alt={active + " full preview"}
-                    fill
-                    sizes="90vw"
-                    className="v3-screenshot"
-                  />
-                );
-              })()}
-            </div>
-          </div>
+        {/* Editorial Footer */}
+        <Footer />
+
+        {/* Floating CLI / Search quick access pill */}
+        <div className="fixed bottom-5 right-5 z-30 flex items-center gap-2 rounded-full border border-line bg-surface/90 p-1.5 shadow-2xl backdrop-blur-md">
+          <button
+            onClick={() => setPaletteOpen(true)}
+            className="flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5 font-mono text-xs text-muted hover:text-accent transition-colors cursor-pointer"
+            title="Search & Commands (⌘K)"
+          >
+            <span>⌘K</span>
+          </button>
+          <button
+            onClick={() => setTerminalOpen(true)}
+            className="flex items-center gap-1.5 rounded-full bg-accent/15 border border-accent/40 px-3 py-1.5 font-mono text-xs text-accent-2 hover:text-ink transition-colors cursor-pointer"
+            title="Developer Terminal (~)"
+          >
+            <span>&gt;_ CLI</span>
+          </button>
+          <button
+            onClick={() => setShortcutsOpen(true)}
+            className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-2 text-muted hover:text-accent text-xs font-mono transition-colors cursor-pointer"
+            title="Shortcuts (?)"
+          >
+            ?
+          </button>
         </div>
-      )}
-    </main>
+
+        {/* Developer CLI Terminal Modal */}
+        <TerminalModal
+          isOpen={terminalOpen}
+          onClose={() => setTerminalOpen(false)}
+        />
+
+        {/* Command Palette Modal */}
+        <CommandPalette
+          isOpen={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
+          onOpenTerminal={() => setTerminalOpen(true)}
+        />
+
+        {/* Keyboard Shortcuts Cheat Sheet Modal */}
+        <ShortcutsModal
+          isOpen={shortcutsOpen}
+          onClose={() => setShortcutsOpen(false)}
+        />
+      </main>
+    </>
   );
 }

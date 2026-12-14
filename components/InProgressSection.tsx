@@ -32,9 +32,10 @@ const stateStyles: Record<string, string> = {
 
 export function InProgressSection() {
   return (
-    <section id="in-progress" className="mx-auto max-w-6xl px-6 py-20 scroll-mt-20">
+    <section id="in-progress" className="mx-auto max-w-6xl px-6 py-24 scroll-mt-20">
       <SectionHead
-        eyebrow="In Progress"
+        num="05"
+        eyebrow="IN PROGRESS"
         title="The next frontier."
         subtitle="Exploratory engineering and upcoming platform initiatives, deliberately separated from delivered production outcomes."
       />

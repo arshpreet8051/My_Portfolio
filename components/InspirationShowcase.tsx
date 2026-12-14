@@ -30,8 +30,8 @@ export function InspirationShowcase() {
               }}
               className={`relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-300 cursor-pointer ${
                 isSelected
-                  ? "border-accent/80 bg-surface shadow-[0_0_25px_rgba(110,107,244,0.25)] scale-[1.02]"
-                  : "border-line bg-surface/60 hover:border-line-soft hover:bg-surface-2"
+                  ? "border-accent/80 bg-surface shadow-[0_0_25px_rgba(201,167,109,0.22)] scale-[1.02]"
+                  : "border-line bg-surface/60 hover:border-accent/35 hover:bg-surface-2"
               }`}
             >
               {isSelected && (

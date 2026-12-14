@@ -5,8 +5,8 @@ import { experience } from "@/lib/data";
 
 export function Experience() {
   return (
-    <section id="experience" className="mx-auto max-w-6xl px-6 py-28">
-      <SectionHead eyebrow="Log" title="Experience, in order." />
+    <section id="experience" className="mx-auto max-w-6xl px-6 py-28 scroll-mt-20">
+      <SectionHead num="08" eyebrow="Log" title="Experience, in order." />
 
       <div className="relative mt-14 space-y-10 border-l border-line pl-8">
         {experience.map((role, i) => (
@@ -45,21 +45,24 @@ export function Experience() {
 export function SectionHead({
   eyebrow,
   title,
-  subtitle
+  subtitle,
+  num
 }: {
   eyebrow: string;
   title: string;
   subtitle?: string;
+  num?: string;
 }) {
   return (
-    <div className="max-w-xl">
-      <p className="mb-3 font-mono text-[11px] uppercase tracking-wider text-accent-2">
-        // {eyebrow}
+    <div className="max-w-2xl">
+      <p className="mb-3 font-mono text-[10.5px] uppercase tracking-[0.19em] text-accent">
+        {num ? `${num} / ` : "// "}
+        {eyebrow}
       </p>
-      <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+      <h2 className="text-3xl font-medium tracking-[-0.04em] text-ink sm:text-5xl leading-[1.12]">
         {title}
       </h2>
-      {subtitle && <p className="mt-3 text-muted">{subtitle}</p>}
+      {subtitle && <p className="mt-4 text-sm sm:text-base leading-relaxed text-muted">{subtitle}</p>}
     </div>
   );
 }

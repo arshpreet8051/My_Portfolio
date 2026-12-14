@@ -9,7 +9,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#050508"
+  themeColor: "#090a0b"
 };
 
 export const metadata: Metadata = {
@@ -73,7 +73,7 @@ export default function RootLayout({
         <link rel="shortcut icon" href="/favicon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/favicon.png" />
       </head>
-      <body className="bg-bg text-ink font-sans antialiased selection:bg-accent selection:text-white overflow-x-hidden">
+      <body className="bg-bg text-ink font-sans antialiased selection:bg-accent selection:text-[#111] overflow-x-hidden">
         {children}
       </body>
     </html>

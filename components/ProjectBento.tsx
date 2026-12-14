@@ -73,7 +73,7 @@ function ProjectCard({
               )}
             </div>
 
-            <div className="pointer-events-none absolute inset-0 rounded-xl opacity-0 shadow-[0_0_40px_rgba(110,107,244,0.25)] transition-opacity duration-300 group-hover/frame:opacity-100" />
+            <div className="pointer-events-none absolute inset-0 rounded-xl opacity-0 shadow-[0_0_40px_rgba(201,167,109,0.22)] transition-opacity duration-300 group-hover/frame:opacity-100" />
           </div>
 
           {/* Title & Key Metric */}
@@ -114,7 +114,7 @@ function ProjectCard({
           </button>
           <a
             href="#terminal"
-            className="rounded-lg bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-bg transition-transform hover:scale-105"
+            className="rounded-lg bg-accent px-3 py-1.5 font-mono text-[11px] font-semibold text-[#111] transition-transform hover:scale-105 hover:bg-accent-2"
           >
             Inspect in CLI &gt;_
           </a>

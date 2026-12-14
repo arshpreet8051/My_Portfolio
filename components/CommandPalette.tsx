@@ -44,12 +44,44 @@ export function CommandPalette({
       action: () => navigateTo("top")
     },
     {
+      id: "nav-impact",
+      title: "Measured Impact & Numbers",
+      category: "Navigation",
+      shortcut: "N",
+      icon: "📊",
+      action: () => navigateTo("impact")
+    },
+    {
+      id: "nav-quality360",
+      title: "Quality360 Flagship Case Study",
+      category: "Navigation",
+      shortcut: "Q",
+      icon: "✦",
+      action: () => navigateTo("quality360")
+    },
+    {
       id: "nav-work",
       title: "Selected Projects & Systems",
       category: "Navigation",
       shortcut: "W",
       icon: "💼",
       action: () => navigateTo("work")
+    },
+    {
+      id: "nav-operations",
+      title: "Operational Transformation",
+      category: "Navigation",
+      shortcut: "O",
+      icon: "⚙️",
+      action: () => navigateTo("operations")
+    },
+    {
+      id: "nav-in-progress",
+      title: "In Progress / Exploratory R&D",
+      category: "Navigation",
+      shortcut: "R",
+      icon: "🔭",
+      action: () => navigateTo("in-progress")
     },
     {
       id: "nav-cli",

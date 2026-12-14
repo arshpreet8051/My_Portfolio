@@ -7,8 +7,9 @@ import { GlassCard } from "@/components/ui/GlassCard";
 
 export function Skills() {
   return (
-    <section id="skills" className="mx-auto max-w-6xl px-6 py-28 scroll-mt-20">
-      <SectionHead eyebrow="Stack" title="Technologies I build with." />
+    <section id="skills" className="border-t border-line bg-surface/60 py-28 scroll-mt-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHead num="12" eyebrow="TOOLKIT" title="The tools behind the work." />
       <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {Object.entries(skills).map(([group, items], i) => (
           <motion.div
@@ -35,6 +36,7 @@ export function Skills() {
             </GlassCard>
           </motion.div>
         ))}
+      </div>
       </div>
     </section>
   );
@@ -109,56 +111,65 @@ export function EducationAndAchievements() {
 
 export function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-4xl px-6 py-32 text-center scroll-mt-20">
-      {/* Avatar presence stamp */}
-      <div className="mx-auto mb-6 flex h-28 w-28 items-end justify-center overflow-hidden rounded-full border-2 border-accent/40 bg-gradient-to-b from-surface-2 to-bg shadow-2xl">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/avatar/standing.webp"
-          alt="Arshpreet Singh"
-          className="h-[95%] w-auto object-contain drop-shadow-md"
-        />
-      </div>
+    <section
+      id="contact"
+      className="relative border-t border-line py-32 text-center scroll-mt-20"
+      style={{
+        background: "radial-gradient(ellipse at 50% 90%, rgba(201, 167, 109, 0.14), #090a0b 62%)"
+      }}
+    >
+      <div className="mx-auto max-w-4xl px-6">
+        {/* Avatar presence stamp */}
+        <div className="mx-auto mb-7 flex h-28 w-28 items-end justify-center overflow-hidden rounded-full border-2 border-accent/50 bg-gradient-to-b from-surface-2 to-bg shadow-[0_0_40px_rgba(201,167,109,0.2)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/avatar/standing.webp"
+            alt="Arshpreet Singh"
+            className="h-[95%] w-auto object-contain drop-shadow-md"
+          />
+        </div>
 
-      <p className="mb-3 font-mono text-[11px] uppercase tracking-wider text-accent-2">
-        // Direct Channels &amp; Outreach
-      </p>
-      <h2 className="text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-        Have a system worth{" "}
-        <span className="accent-gradient-text">automating?</span>
-      </h2>
-      <p className="mx-auto mt-4 max-w-lg text-sm text-muted">
-        Always open for high-impact software engineering roles, full-stack B2B platform challenges, and distributed systems discussions.
-      </p>
-      <div className="mt-10 flex flex-wrap justify-center gap-3">
-        <a
-          href="mailto:arshpreet1322@outlook.com"
-          className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-bg transition-transform hover:scale-105 shadow-lg cursor-pointer"
-        >
-          arshpreet1322@outlook.com
-        </a>
-        <a
-          href="tel:+918968538051"
-          className="rounded-full border border-line bg-surface px-5 py-3 text-sm text-ink transition-colors hover:border-white/40 font-mono text-xs"
-        >
-          +91 896 853 8051
-        </a>
-        <a
-          href="https://linkedin.com/in/arshpreet8051"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-full border border-line bg-surface px-5 py-3 text-sm text-ink transition-colors hover:border-white/40"
-        >
-          LinkedIn ↗
-        </a>
-        <a
-          href="https://github.com/arshpreet1322"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-full border border-line bg-surface px-5 py-3 text-sm text-muted hover:text-ink transition-colors"
-        >
-          GitHub ↗
-        </a>
+        <p className="mb-4 font-mono text-[10.5px] uppercase tracking-[0.2em] text-accent">
+          14 / LET&apos;S TALK · DIRECT CHANNELS
+        </p>
+        <h2 className="text-4xl font-medium tracking-[-0.04em] text-ink sm:text-6xl leading-[1.08]">
+          Have a system
+          <br />
+          worth <em className="v3-em">building?</em>
+        </h2>
+        <p className="mx-auto mt-5 max-w-lg text-sm sm:text-base text-muted">
+          Open to high-impact software engineering roles, full-stack B2B platform ownership, and automation systems.
+        </p>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <a
+            href="mailto:arshpreet1322@outlook.com"
+            className="rounded-sm bg-accent px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#111] transition-all hover:-translate-y-0.5 hover:bg-accent-2 shadow-lg cursor-pointer"
+          >
+            arshpreet1322@outlook.com ↗
+          </a>
+          <a
+            href="tel:+918968538051"
+            className="rounded-sm border border-[#615b50] bg-surface px-5 py-3.5 font-mono text-xs text-ink transition-all hover:-translate-y-0.5 hover:border-accent"
+          >
+            +91 896 853 8051
+          </a>
+          <a
+            href="https://linkedin.com/in/arshpreet8051"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-sm border border-[#615b50] bg-surface px-5 py-3.5 text-xs font-medium uppercase tracking-wider text-ink transition-all hover:-translate-y-0.5 hover:border-accent"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            href="https://github.com/arshpreet1322"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-sm border border-line bg-surface px-5 py-3.5 text-xs font-medium uppercase tracking-wider text-muted hover:text-ink hover:border-accent transition-all"
+          >
+            GitHub ↗
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -166,9 +177,14 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-line px-6 py-8 font-mono text-[11px] text-muted-2">
-      <span>© {new Date().getFullYear()} Arshpreet Singh · Software Engineer @ Airtel</span>
-      <span>Built with Next.js, TypeScript, Tailwind CSS &amp; Framer Motion.</span>
+    <footer className="border-t border-line bg-surface/60">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-8 font-mono text-[10.5px] tracking-[0.12em] uppercase text-muted-2">
+        <span>© {new Date().getFullYear()} ARSHPREET SINGH · SOFTWARE ENGINEER @ AIRTEL</span>
+        <span>BUILT WITH PURPOSE · GURUGRAM, INDIA</span>
+        <a href="#top" className="text-accent hover:text-accent-2 transition-colors">
+          BACK TO TOP ↑
+        </a>
+      </div>
     </footer>
   );
 }
