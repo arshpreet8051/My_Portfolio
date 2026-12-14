@@ -7,6 +7,9 @@ import { Hero } from "@/components/Hero";
 import { PageLoader } from "@/components/PageLoader";
 
 import { Experience, SectionHead } from "@/components/Experience";
+import { ImpactStrip } from "@/components/ImpactStrip";
+import { Quality360CaseStudy } from "@/components/Quality360CaseStudy";
+import { InProgressSection } from "@/components/InProgressSection";
 import { ProjectBento } from "@/components/ProjectBento";
 import { DeveloperCli } from "@/components/DeveloperCli";
 import { VisitorHub } from "@/components/VisitorHub";
@@ -87,6 +90,12 @@ export default function Page() {
         <TechMarquee />
       </div>
 
+      {/* Measured Impact Strip (V3) */}
+      <ImpactStrip />
+
+      {/* Quality360 Flagship Case Study (V3) */}
+      <Quality360CaseStudy />
+
       {/* Selected Work Bento Grid */}
       <section id="work" className="mx-auto max-w-6xl px-6 py-28 scroll-mt-20">
         <SectionHead
@@ -98,6 +107,9 @@ export default function Page() {
           <ProjectBento />
         </div>
       </section>
+
+      {/* In Progress / Exploratory Work (V3) */}
+      <InProgressSection />
 
       {/* In-Page Interactive Developer Terminal & Telemetry Stream */}
       <DeveloperCli onOpenModal={() => setTerminalOpen(true)} />
