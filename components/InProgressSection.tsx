@@ -14,7 +14,7 @@ const exploratoryItems = [
     name: "Enterprise AI connectivity",
     state: "EXPLORING",
     detail:
-      "Gemini and internal AI bridge enablement for quality and training workflows; actively scoped and not claimed as deployed."
+      "Integrating Gemini LLM via Airtel's AIBridge for additional quality and training workflows; actively scoped and not claimed as deployed."
   },
   {
     name: "Care Manager live API",

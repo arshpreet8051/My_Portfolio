@@ -13,21 +13,27 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Arshpreet Singh | Platform & Automation Engineer",
+  metadataBase: new URL("https://arshpreet.me"),
+  alternates: {
+    canonical: "https://arshpreet.me"
+  },
+  title: "Arshpreet Singh | Software Engineer, Full-Stack & Platform",
   description:
-    "Automation Engineer (Software Developer) at Airtel — building full-stack B2B platforms, Python automation engines, and real-time data processing pipelines. BTech IT Gold Medalist (9.6 GPA), SCI Springer publication.",
+    "Full-stack platforms and automation at Airtel Business. Quality360, Daksh, SubseaOPS and more.",
   keywords: [
     "Arshpreet Singh",
-    "Automation Engineer",
     "Software Engineer",
-    "Airtel",
-    "Full-Stack Developer",
+    "Full-Stack Engineer",
+    "Platform Engineer",
+    "Airtel Business",
+    "Quality360",
+    "Daksh LMS",
+    "SubseaOPS",
     "Python",
     "React",
     "Node.js",
-    "Gold Medalist",
-    "SubseaOPS",
-    "GenAI RAG"
+    "Gemini LLM",
+    "AIBridge"
   ],
   authors: [{ name: "Arshpreet Singh", url: "https://linkedin.com/in/arshpreet8051" }],
   creator: "Arshpreet Singh",
@@ -35,25 +41,33 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://arshpreet.me",
-    title: "ARSH// — Automation Engineer @ Airtel",
+    title: "Arshpreet Singh | Software Engineer, Full-Stack & Platform",
     description:
-      "Automation Engineer (Software Developer) at Airtel — building full-stack B2B platforms, Python automation engines, real-time subsea telemetry, and GenAI (RAG). BTech IT Gold Medalist.",
-    siteName: "ARSH//"
+      "Full-stack platforms and automation at Airtel Business. Quality360, Daksh, SubseaOPS and more.",
+    siteName: "Arshpreet Singh",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Arshpreet Singh — Software Engineer, Full-Stack & Platform @ Airtel Business"
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "ARSH// — Automation Engineer @ Airtel",
+    title: "Arshpreet Singh | Software Engineer, Full-Stack & Platform",
     description:
-      "Automation Engineer at Airtel building scalable full-stack B2B platforms, Python automation backends, and real-time data processing engines."
+      "Full-stack platforms and automation at Airtel Business. Quality360, Daksh, SubseaOPS and more.",
+    images: ["/og-image.png"]
   },
   robots: {
     index: true,
     follow: true
   },
-  // Next.js 14 App Router icons — handles all browsers including Safari
   icons: {
     icon: [
-      { url: "/favicon.png", type: "image/png", sizes: "any" }
+      { url: "/favicon.png", type: "image/png", sizes: "512x512" }
     ],
     shortcut: [{ url: "/favicon.png", type: "image/png" }],
     apple: [{ url: "/favicon.png", type: "image/png" }]
@@ -68,7 +82,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable} scroll-smooth`}>
       <head>
-        {/* Explicit link tags — Safari reads these directly */}
         <link rel="icon" href="/favicon.png" type="image/png" />
         <link rel="shortcut icon" href="/favicon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/favicon.png" />

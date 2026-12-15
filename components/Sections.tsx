@@ -1,9 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { skills, education, achievements, publications } from "@/lib/data";
 import { SectionHead } from "@/components/Experience";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { db } from "@/lib/firebase";
+import { doc, onSnapshot } from "firebase/firestore";
 
 export function Skills() {
   return (
@@ -124,7 +127,7 @@ export function Contact() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/avatar/standing.webp"
-            alt="Arshpreet Singh"
+            alt="Arshpreet Singh portrait"
             className="h-[95%] w-auto object-contain drop-shadow-md"
           />
         </div>
@@ -176,14 +179,45 @@ export function Contact() {
 }
 
 export function Footer() {
+  const [viewsCount, setViewsCount] = useState<string>("1,059");
+
+  useEffect(() => {
+    const stored = localStorage.getItem("portfolio_total_visits");
+    if (stored) {
+      const parsed = parseInt(stored, 10);
+      if (!Number.isNaN(parsed)) setViewsCount(parsed.toLocaleString());
+    }
+
+    if (!db) return;
+    try {
+      const unsub = onSnapshot(doc(db, "analytics", "visitors"), (snap) => {
+        if (snap.exists() && typeof snap.data().totalVisits === "number") {
+          setViewsCount(snap.data().totalVisits.toLocaleString());
+        }
+      });
+      return () => unsub();
+    } catch {
+      // Fallback safely to stored/default count
+    }
+  }, []);
+
   return (
     <footer className="border-t border-line bg-surface/60">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-8 font-mono text-[10.5px] tracking-[0.12em] uppercase text-muted-2">
-        <span>© {new Date().getFullYear()} ARSHPREET SINGH · SOFTWARE ENGINEER @ AIRTEL</span>
-        <span>BUILT WITH PURPOSE · GURUGRAM, INDIA</span>
-        <a href="#top" className="text-accent hover:text-accent-2 transition-colors">
-          BACK TO TOP ↑
-        </a>
+        <span>© {new Date().getFullYear()} ARSHPREET SINGH · SOFTWARE ENGINEER · FULL-STACK &amp; PLATFORM @ AIRTEL BUSINESS</span>
+        <div className="flex items-center gap-4">
+          <a
+            href="#visitors"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2 px-3 py-1 text-[10.5px] tracking-normal normal-case text-ink hover:border-accent/50 transition-colors"
+            title="Live Visitors & Guestbook"
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+            <span>{viewsCount} Views</span>
+          </a>
+          <a href="#top" className="text-accent hover:text-accent-2 transition-colors whitespace-nowrap">
+            BACK TO TOP ↑
+          </a>
+        </div>
       </div>
     </footer>
   );

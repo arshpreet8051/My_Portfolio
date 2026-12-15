@@ -49,7 +49,7 @@ function ProjectCard({
                 <span className="h-2 w-2 rounded-full bg-emerald-500/70 inline-block" />
               </div>
               <span className="font-mono text-[9px] text-muted-2 truncate max-w-[160px]">
-                {project.title.toLowerCase().replace(/\s+/g, "-")}.airtel.internal
+                arshpreet.me/projects/{project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
               </span>
               <span className="font-mono text-[9px] text-accent-2 opacity-0 group-hover/frame:opacity-100 transition-opacity">
                 ⤢ Expand
@@ -191,7 +191,7 @@ export function ProjectBento() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={activePreview.image}
-                    alt={activePreview.title}
+                    alt={`${activePreview.title} full preview`}
                     className="max-h-full max-w-full object-contain rounded-lg shadow-2xl"
                   />
                 )}

@@ -147,7 +147,7 @@ function AiSummitVisualizer() {
           AI-CORE
         </motion.div>
         <span className="mt-2 font-mono text-[10.5px] font-bold text-cyan-300 tracking-wider">
-          GENAI &amp; RAG AGENTS
+          GEMINI &amp; ENTERPRISE AI
         </span>
       </div>
 

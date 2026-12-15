@@ -14,7 +14,7 @@ export async function GET() {
     meta: {
       generatedAt: new Date().toISOString(),
       author: personalInfo.name,
-      portfolio: "https://arshpreet.dev",
+      portfolio: "https://arshpreet.me",
       officialPdfGoogleDrive: personalInfo.resumeUrl,
       version: "2.1.0"
     },

@@ -12,17 +12,17 @@ export type Project = {
 
 export const personalInfo = {
   name: "Arshpreet Singh",
-  title: "Automation Engineer · Software & Full-Stack",
-  company: "Airtel",
+  title: "Software Engineer · Full-Stack & Platform",
+  company: "Airtel Business",
   location: "Gurugram, India",
   email: "arshpreet1322@outlook.com",
   phone: "+91 896 853 8051",
   linkedin: "https://linkedin.com/in/arshpreet8051",
   github: "https://github.com/arshpreet1322",
   resumeUrl: "https://drive.google.com/file/d/1C9r8Imsa0LH4aJuXpUaHoT8AFFm1ZySs/view?usp=sharing",
-  status: "Automation Engineer @ Airtel · Software & Full-Stack",
+  status: "Software Engineer · Full-Stack & Platform @ Airtel Business",
   heroSubtitle:
-    "Automation Engineer (Software Developer) at Airtel with 1+ YOE — building scalable full-stack B2B platforms, Python automation engines, and real-time data processing pipelines. BTech IT Gold Medalist (9.6 GPA) with an SCI-indexed publication in Computer Vision and 500+ DSA problems solved. Experienced in architecting 0-to-1 products end-to-end, optimizing database performance, and integrating GenAI (RAG) into production systems.",
+    "Software Engineer (Full-Stack & Platform) at Airtel Business with 2.5+ years of experience — building full-stack B2B platforms, Python automation engines, and real-time data pipelines. BTech IT Gold Medalist (9.6 GPA) with an SCI-indexed publication in Computer Vision and 500+ DSA problems solved. Experienced in architecting 0-to-1 products end-to-end, optimizing database performance, and integrating Gemini LLM via Airtel's AIBridge into production workflows.",
   avatar: {
     standing: "/avatar/standing_.png",
     swagger: "/avatar/swagger.png",
@@ -63,10 +63,10 @@ export const projects: Project[] = [
     image: "/projects/quality360.png"
   },
   {
-    title: "Daksh — Airtel LMS with GenAI RAG",
+    title: "Daksh — Airtel LMS with Gemini AIBridge",
     description:
-      "Centralized Learning Management System using React, Node.js, and MongoDB. Integrated GenAI (Gemini RAG) for automated question bank generation, reducing manual workforce effort by 56%.",
-    tags: ["React", "Node.js", "MongoDB", "GenAI (RAG)", "Gemini API", "Express"],
+      "Centralized Learning Management System using React, Node.js, and MongoDB. Integrated Gemini LLM via Airtel's AIBridge for automated question bank generation and training visibility (0% to 100%), reducing manual effort by 56%.",
+    tags: ["React", "Node.js", "MongoDB", "Gemini LLM", "Airtel AIBridge", "Express"],
     metric: "−56% manual effort",
     size: "md",
     image: "/projects/daksh_lms.png"
@@ -95,19 +95,19 @@ export const projects: Project[] = [
 
 export const experience = [
   {
-    role: "Automation Engineer (Software Developer)",
-    org: "Airtel, Gurugram",
+    role: "Software Engineer (Full-Stack & Platform)",
+    org: "Airtel Business, Gurugram",
     time: "July 2024 — Present",
     bullets: [
       "Engineered SubseaOPS, a real-time full-stack dashboard tracking global subsea cable outages using React, Node.js, and SQL. Designed backend REST APIs to handle live fault detection, reducing international circuit SR resolution time by 10 minutes.",
       "Architected Quality360, an SR audit and governance portal. Designed the relational database schema and implemented Role-Based Access Control (RBAC) with automated SLA compliance tracking, improving audit efficiency by 20%.",
       "Built a high-throughput Python data processing engine (RCA validator) that ingests massive telecom logs. Optimized algorithmic complexity using hash maps and batch processing, reducing a 3-day manual workflow to 3 seconds with 92% precision.",
-      "Developed Daksh, a centralized Learning Management System using React, Node.js, and MongoDB. Integrated GenAI (Gemini RAG) for automated question bank generation, reducing manual workforce effort by 56%."
+      "Developed Daksh, a centralized Learning Management System using React, Node.js, and MongoDB. Integrated Gemini LLM via Airtel's AIBridge for automated question bank generation and training visibility (0% to 100%), reducing manual effort by 56%."
     ]
   },
   {
-    role: "GET Intern - Automation (Software Developer)",
-    org: "Airtel, Gurugram",
+    role: "GET Intern — Software & Automation",
+    org: "Airtel Business, Gurugram",
     time: "Jan 2024 — June 2024",
     bullets: [
       "Developed secure internal web applications focusing on user management, authentication, and access control using React and Node.js.",
@@ -145,7 +145,7 @@ export const skills = {
     "React.js",
     "Next.js",
     "Tailwind CSS",
-    "GenAI (RAG)",
+    "Gemini LLM (AIBridge)",
     "AWS",
     "Docker",
     "Linux",
@@ -327,10 +327,10 @@ export const recentHighlights: HighlightItem[] = [
     id: "hl-ai-summit",
     title: "Attended India AI Impact Summit",
     event: "India AI Impact Summit",
-    category: "Industry Summit · GenAI & LLMs",
+    category: "Industry Summit · Enterprise AI & LLMs",
     summary:
-      "Engaged with AI researchers, tech pioneers, and industry leaders exploring frontier GenAI models, RAG pipelines, enterprise agentic workflows, and the future of AI infrastructure in India.",
-    tags: ["India AI", "AI Impact Summit", "GenAI", "LLMs", "AI Agents"],
+      "Engaged with AI researchers, engineers, and industry leaders exploring frontier Gemini & enterprise LLM pipelines, agentic workflows, and the future of AI infrastructure in India.",
+    tags: ["India AI", "AI Impact Summit", "Gemini LLM", "Enterprise AI", "AI Agents"],
     visualizerType: "ai-summit-matrix",
     accentColor: "#06b6d4",
     glowColor: "6, 182, 212",
@@ -403,7 +403,7 @@ export const inspirations = [
     quote: "Talk is cheap. Show me the code.",
     systemTakeaway: "Pragmatic, zero-BS engineering. Code that solves real problems without architectural over-engineering.",
     applicationAtAirtel:
-      "When building internal automation pipelines at Airtel, I prioritize lean, direct Python/Node scripts over bloated enterprise layers, ensuring 99.999% uptime and instant debugging.",
+      "When building internal automation pipelines at Airtel Business, I prioritize lean, direct Python/Node services over bloated enterprise layers, ensuring reliable delivery and fast, transparent debugging.",
     principles: [
       "Simplicity over clever abstraction",
       "Fast iterations on real user pain",

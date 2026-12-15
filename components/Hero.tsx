@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { AvatarCard } from "@/components/AvatarCard";
-import { SoundToggle } from "@/components/SoundToggle";
 import { personalInfo } from "@/lib/data";
 
 export function Hero({
@@ -15,7 +14,7 @@ export function Hero({
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-32 pb-16"
+      className="relative overflow-hidden pt-28 sm:pt-32 pb-16"
       style={{
         background: "radial-gradient(ellipse at 80% 40%, #1e1b16 0%, #090a0b 55%)"
       }}
@@ -27,27 +26,18 @@ export function Hero({
       </div>
 
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.15fr_0.85fr]">
-        {/* Left Column: V3 Editorial Headlines & V2 Interactive Triggers */}
+        {/* Left Column */}
         <div className="pt-2">
-          {/* Status Badge & Sound Toggle Button */}
-          <div className="mb-7 flex flex-wrap items-center gap-3">
+          {/* Single Role Pill (no duplicate sound toggle here) */}
+          <div className="mb-7">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface-2/80 px-3.5 py-1.5 font-mono text-[10.5px] tracking-[0.14em] uppercase text-accent shadow-sm backdrop-blur"
+              className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface-2/80 px-3.5 py-1.5 font-mono text-[10.5px] tracking-[0.12em] text-accent shadow-sm backdrop-blur"
             >
-              <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_14px_#c9a76d] animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_14px_#c9a76d] animate-pulse shrink-0" />
               <span>{personalInfo.status}</span>
-            </motion.div>
-
-            {/* Ambient Sound Toggle Button */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <SoundToggle />
             </motion.div>
           </div>
 
@@ -63,51 +53,45 @@ export function Hero({
             with <em className="v3-em">impact.</em>
           </motion.h1>
 
-          {/* Subtitle Bio */}
+          {/* Short Impact-First Bio capped at ~60ch */}
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="mt-7 max-w-xl text-base leading-[1.8] text-muted"
+            className="mt-7 max-w-[60ch] text-base leading-[1.8] text-muted"
           >
-            <strong className="font-semibold text-ink">I&apos;m Arshpreet Singh.</strong>{" "}
-            {personalInfo.heroSubtitle}
+            Software engineer at Airtel Business building full-stack platforms and automation that
+            people use every day. Shipped Quality360 (700+ monthly users) and Daksh (training
+            visibility 0% to 100%). BTech IT Gold Medalist, 9.6 GPA.
           </motion.p>
 
-          {/* Action Buttons (V3 Primary/Secondary + V2 Interactive Hubs) */}
+          {/* 3 Hero Action Buttons on One Clean Row */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.25 }}
-            className="mt-9 flex flex-wrap items-center gap-3"
+            className="mt-9 flex flex-nowrap items-center gap-2 sm:gap-3 overflow-x-auto pb-1"
           >
             <a
               href="#quality360"
-              className="rounded-sm bg-accent px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-[#111] transition-all hover:-translate-y-0.5 hover:bg-accent-2 shadow-lg active:scale-95 cursor-pointer"
+              className="rounded-sm bg-accent px-3.5 sm:px-5 py-3 text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-[#111] transition-all hover:-translate-y-0.5 hover:bg-accent-2 shadow-lg active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
             >
               Explore my work ↗
             </a>
             <a
               href="#terminal"
-              className="rounded-sm border border-[#615b50] bg-surface/80 px-5 py-3.5 text-xs font-medium tracking-wider uppercase text-ink transition-all hover:-translate-y-0.5 hover:border-accent flex items-center gap-2 cursor-pointer"
+              className="rounded-sm border border-[#615b50] bg-surface/80 px-3.5 sm:px-5 py-3 text-[11px] sm:text-xs font-medium tracking-wider uppercase text-ink transition-all hover:-translate-y-0.5 hover:border-accent flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Developer CLI</span>
               <span className="font-mono text-xs text-accent">&gt;_</span>
             </a>
             <a
-              href="#visitors"
-              className="rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-4 py-3.5 font-mono text-xs text-emerald-300 hover:border-emerald-500/50 transition-colors flex items-center gap-1.5 cursor-pointer"
-            >
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Live Visitors</span>
-            </a>
-            <a
               href={personalInfo.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-sm border border-accent/40 bg-accent/10 px-4 py-3.5 font-mono text-xs text-accent-2 hover:bg-accent/20 hover:text-ink transition-all flex items-center gap-1.5 cursor-pointer"
+              className="rounded-sm border border-accent/40 bg-accent/10 px-3.5 sm:px-5 py-3 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-accent-2 hover:bg-accent/20 hover:text-ink transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
             >
-              <span>Résumé PDF</span>
+              <span>Résumé</span>
               <span>↗</span>
             </a>
           </motion.div>
@@ -117,10 +101,11 @@ export function Hero({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.35 }}
-            className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5 text-xs font-mono text-muted-2"
+            className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5 text-xs font-mono text-muted-2"
           >
             <div className="flex flex-wrap items-center gap-4">
               <button
+                type="button"
                 onClick={onOpenPalette}
                 className="flex items-center gap-1.5 hover:text-accent transition-colors cursor-pointer"
               >
@@ -131,6 +116,7 @@ export function Hero({
               </button>
               <span>·</span>
               <button
+                type="button"
                 onClick={onOpenTerminal}
                 className="flex items-center gap-1.5 hover:text-accent transition-colors cursor-pointer"
               >
@@ -146,7 +132,7 @@ export function Hero({
           </motion.div>
         </div>
 
-        {/* Right Column: V2 Interactive 4-Pose Avatar Cutout inside V3 Arched Gold Ring */}
+        {/* Right Column: Interactive 4-Pose Avatar Cutout */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}

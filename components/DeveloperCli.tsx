@@ -17,13 +17,13 @@ interface HistoryItem {
 }
 
 const telemetryStreamLogs = [
-  { time: "00:00:01", tag: "SUBSEA-OPS", level: "INFO", msg: "Global undersea segment SEA-ME-WE-5 polling healthy (RTT: 42ms)" },
-  { time: "00:00:03", tag: "TELEMETRY", level: "SUCCESS", msg: "BGP route flap damping active across AS9498 edge nodes" },
-  { time: "00:00:05", tag: "RCA-ENGINE", level: "PARSE", msg: "Processed 12,450 router syslogs in 1.84ms · 92% verified precision" },
-  { time: "00:00:08", tag: "QUALITY-360", level: "AUDIT", msg: "Auto-validated 34 service requests · SLA adherence 100%" },
-  { time: "00:00:11", tag: "DAKSH-LMS", level: "RAG", msg: "Gemini GenAI automated question bank generated (-56% effort)" },
-  { time: "00:00:14", tag: "SUBSEA-OPS", level: "HEALTH", msg: "Landing station Marseille & Mumbai optical transponders aligned" },
-  { time: "00:00:18", tag: "NOC-CORE", level: "SYNC", msg: "Redis cache synchronized · Cluster latency 0.8ms" }
+  { time: "00:00:01", tag: "SUBSEA-OPS", level: "DEMO", msg: "Simulated undersea segment SEG-ALPHA-01 polling healthy (RTT: 42ms)" },
+  { time: "00:00:03", tag: "TELEMETRY", level: "SIM", msg: "Route flap damping check active across sample edge nodes" },
+  { time: "00:00:05", tag: "RCA-ENGINE", level: "PARSE", msg: "Processed 12,450 sample syslogs in 1.84ms · 92% benchmark precision" },
+  { time: "00:00:08", tag: "QUALITY-360", level: "AUDIT", msg: "Sample audit batch validated · SLA tracking workflow verified" },
+  { time: "00:00:11", tag: "DAKSH-LMS", level: "AI", msg: "Gemini LLM via Airtel's AIBridge question bank workflow active (−56% effort)" },
+  { time: "00:00:14", tag: "SUBSEA-OPS", level: "HEALTH", msg: "Demo landing station pair aligned and reporting normal state" },
+  { time: "00:00:18", tag: "CACHE-CORE", level: "SYNC", msg: "Redis cache synchronized · Cluster demo latency 0.8ms" }
 ];
 
 export function DeveloperCli({
@@ -263,10 +263,11 @@ export function DeveloperCli({
               `}
             </div>
             <div className="space-y-1 text-muted">
-              <div><span className="text-white font-bold">OS:</span> Airtel Automation Linux 6.8.0-x86_64</div>
-              <div><span className="text-white font-bold">Host:</span> NOC Telemetry Core v2.4</div>
-              <div><span className="text-white font-bold">Role:</span> Software Engineer @ Airtel</div>
-              <div><span className="text-white font-bold">Stack:</span> Python, React, Node.js, SQL, GenAI (RAG)</div>
+              <div><span className="text-white font-bold">OS:</span> Platform Linux 6.8.0-x86_64</div>
+              <div><span className="text-white font-bold">Host:</span> Portfolio Telemetry Shell (Demo Mode)</div>
+              <div><span className="text-white font-bold">Role:</span> Software Engineer · Full-Stack &amp; Platform @ Airtel Business</div>
+              <div><span className="text-white font-bold">Experience:</span> 2.5+ years</div>
+              <div><span className="text-white font-bold">Stack:</span> Python, React, Node.js, SQL, Gemini LLM (AIBridge)</div>
               <div><span className="text-white font-bold">Honors:</span> BTech IT Gold Medalist (9.6 GPA) · Best L2 Speaker</div>
               <div><span className="text-white font-bold">Research:</span> Springer SCI Publication (574+ Accesses)</div>
             </div>
@@ -517,46 +518,46 @@ export function DeveloperCli({
               </div>
 
               <div className="rounded-xl border border-line bg-surface-2 p-4">
-                <span className="text-muted-2 text-[10.5px] block uppercase">System Availability</span>
+                <span className="text-muted-2 text-[10.5px] block uppercase">Platform Architecture</span>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-2xl font-bold text-accent-2">99.999%</span>
-                  <span className="text-muted text-[11px]">Production</span>
+                  <span className="text-2xl font-bold text-accent-2">2.5+ yrs</span>
+                  <span className="text-muted text-[11px]">Production Delivery</span>
                 </div>
                 <div className="mt-2 h-1.5 w-full bg-surface rounded-full overflow-hidden">
-                  <div className="h-full bg-accent w-[99%]" />
+                  <div className="h-full bg-accent w-[92%]" />
                 </div>
               </div>
 
               <div className="rounded-xl border border-line bg-surface-2 p-4">
-                <span className="text-muted-2 text-[10.5px] block uppercase">Uptime &amp; SLA</span>
+                <span className="text-muted-2 text-[10.5px] block uppercase">Portfolio Telemetry Mode</span>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-2xl font-bold text-white">100%</span>
-                  <span className="text-emerald-400 text-[11px]">● SLA Compliant</span>
+                  <span className="text-2xl font-bold text-white">Simulated</span>
+                  <span className="text-emerald-400 text-[11px]">● No Internal Data</span>
                 </div>
                 <div className="mt-2 h-1.5 w-full bg-surface rounded-full overflow-hidden">
-                  <div className="h-full bg-purple-400 w-[94%]" />
+                  <div className="h-full bg-accent-2 w-[94%]" />
                 </div>
               </div>
             </div>
 
             <div className="rounded-xl border border-line bg-surface-2 p-4 space-y-3">
-              <h4 className="text-white font-semibold text-xs">// Production Automation Systems Status</h4>
+              <h4 className="text-white font-semibold text-xs">// Shipped Platforms Overview (Sanitized Metrics)</h4>
               <div className="space-y-2 text-[11px] text-muted">
                 <div className="flex justify-between border-b border-line pb-1.5">
-                  <span>Airtel SubseaOPS Telemetry Bridge</span>
-                  <span className="text-emerald-400 font-semibold">Healthy (−10 min / SR Resolution)</span>
+                  <span>Airtel SubseaOPS Monitoring Dashboard</span>
+                  <span className="text-emerald-400 font-semibold">−10 min / SR Resolution</span>
                 </div>
                 <div className="flex justify-between border-b border-line pb-1.5">
                   <span>Python RCA Regex Classifier Engine</span>
                   <span className="text-emerald-400 font-semibold">92% Precision (3s Log Audit)</span>
                 </div>
                 <div className="flex justify-between border-b border-line pb-1.5">
-                  <span>Quality360 SR Audit Pipeline &amp; RBAC</span>
-                  <span className="text-emerald-400 font-semibold">+20% Audit Efficiency</span>
+                  <span>Quality360 SR Governance Portal</span>
+                  <span className="text-emerald-400 font-semibold">700+ Users · +20% Audit Efficiency</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Daksh LMS GenAI RAG Question Generator</span>
-                  <span className="text-emerald-400 font-semibold">−56% Workforce Effort</span>
+                  <span>Daksh LMS Gemini AIBridge Workflow</span>
+                  <span className="text-emerald-400 font-semibold">−56% Manual Effort</span>
                 </div>
               </div>
             </div>

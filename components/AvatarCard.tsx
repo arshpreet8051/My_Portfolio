@@ -21,41 +21,41 @@ export interface AvatarPose {
 export const avatarPoses: AvatarPose[] = [
   {
     id: "swagger",
-    name: "Systems Lead",
-    shortLabel: "🔥 Swagger Pose",
-    tag: "Airtel Systems Lead",
+    name: "Full-Stack & Platform",
+    shortLabel: "Swagger",
+    tag: "Airtel Business · Gurugram",
     src: "/avatar/swagger.webp",
     glow: "rgba(201, 167, 109, 0.38)", // warm V3 gold glow
-    roleBadge: "Systems Architect",
+    roleBadge: "Full-Stack & Platform",
     metricBadge: "Best L2 Speaker 🏆",
-    subtext: "Architecting scalable automation & B2B platforms @ Airtel"
+    subtext: "Software Engineer · Full-Stack & Platform @ Airtel Business"
   },
   {
     id: "standing",
     name: "Engineer Stance",
-    shortLabel: "⚡ Engineer Pose",
-    tag: "SubseaOPS Production",
+    shortLabel: "Engineer",
+    tag: "Airtel Business · Gurugram",
     src: "/avatar/standing.webp",
     glow: "rgba(16, 185, 129, 0.45)", // emerald glow
-    roleBadge: "Automation Eng.",
+    roleBadge: "Full-Stack & Platform",
     metricBadge: "−10 min / SR",
     subtext: "Spearheading live NOC telemetry & subsea outage dashboards"
   },
   {
     id: "sitting",
     name: "Deep Focus",
-    shortLabel: "🧠 Focus Pose",
-    tag: "RCA Validation Core",
+    shortLabel: "Focus",
+    tag: "Airtel Business · Gurugram",
     src: "/avatar/sitting_pose.webp",
     glow: "rgba(56, 189, 248, 0.45)", // sky glow
-    roleBadge: "Python & RAG",
+    roleBadge: "Python & AIBridge",
     metricBadge: "3s Log Audit ⚡",
-    subtext: "Engineering high-throughput syslog parsers & GenAI RAG engines"
+    subtext: "Engineering high-throughput log parsers & Gemini AIBridge workflows"
   },
   {
     id: "jump",
     name: "Breakthrough",
-    shortLabel: "🚀 Academic Gold",
+    shortLabel: "Academic Gold",
     tag: "BTech IT Gold Medalist",
     src: "/avatar/jump_pose.webp",
     glow: "rgba(245, 158, 11, 0.45)", // gold/amber glow
@@ -192,15 +192,16 @@ export function AvatarCard({
         &ldquo;{activePose.subtext}&rdquo;
       </p>
 
-      {/* Borderless Pose Switcher Pills for all 4 poses */}
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+      {/* Single-Row Pose Switcher Chips (no orphaned wrap) */}
+      <div className="mt-3 flex w-full items-center justify-start sm:justify-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1">
         {avatarPoses.map((pose, idx) => (
           <button
+            type="button"
             key={pose.id}
             onClick={() => handleSelect(idx)}
-            className={`rounded-full px-3 py-1.5 font-mono text-[11px] transition-all ${
+            className={`rounded-full px-2.5 sm:px-3 py-1 font-mono text-[10.5px] sm:text-[11px] transition-all shrink-0 whitespace-nowrap cursor-pointer ${
               activeIdx === idx
-                ? "border border-accent bg-accent/20 text-ink font-semibold shadow-[0_0_18px_rgba(201,167,109,0.35)] scale-105"
+                ? "border border-accent bg-accent/20 text-ink font-semibold shadow-[0_0_16px_rgba(201,167,109,0.3)]"
                 : "border border-line bg-surface-2 text-muted-2 hover:border-line-soft hover:text-muted"
             }`}
           >

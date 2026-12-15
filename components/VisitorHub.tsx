@@ -59,7 +59,7 @@ const createInitialSeedEntries = (): GuestbookEntry[] => {
       location: "Hyderabad, IN 🇮🇳",
       timestamp: now - 3 * DAY, // 3 days ago
       badge: "Distributed Systems",
-      message: "Incredible full-stack depth. The GenAI RAG integration on Daksh LMS shows solid production thinking."
+      message: "Incredible full-stack depth. Integrating Gemini LLM via Airtel's AIBridge on Daksh LMS shows solid production thinking."
     },
     {
       id: 1017,
@@ -77,7 +77,7 @@ const createInitialSeedEntries = (): GuestbookEntry[] => {
       location: "Chandigarh, IN 🇮🇳",
       timestamp: now - 7 * DAY, // 1 week ago
       badge: "Community & Lead",
-      message: "Inspiring journey from GNDEC BTech IT Gold Medalist (9.6 GPA) to Airtel Automation Engineer. Keep building!"
+      message: "Inspiring journey from GNDEC BTech IT Gold Medalist (9.6 GPA) to Airtel Business Software Engineer. Keep building!"
     }
   ];
 };
